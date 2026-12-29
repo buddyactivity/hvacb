@@ -1,66 +1,70 @@
 {
-  "name": "hvacb/hvacb",
-  "description": "HVACB WordPress plugin",
-  "type": "wordpress-plugin",
-  "license": "GPL-2.0-or-later",
-  "require": {
-    "php": ">=7.4"
-  },
-  "suggest": {
-    "minishlink/web-push": "Required for opt-in background Web Push on PHP 8.2+. Install with Composer on the deployment server; no custom Web Push crypto."
-  },
-  "require-dev": {
-    "squizlabs/php_codesniffer": "^3.10",
-    "wp-coding-standards/wpcs": "^3.1",
-    "phpcsstandards/phpcsextra": "^1.2",
-    "phpcompatibility/phpcompatibility-wp": "^2.1",
-    "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-    "phpstan/phpstan": "^2.0",
-    "php-stubs/wordpress-stubs": "^6.5"
-  },
-  "scripts": {
-    "lint": "php tools/lint.php",
-    "cs": "php tools/cs-gate.php",
-    "test": "php tests/run.php",
-    "cs:all": "phpcs --standard=phpcs.xml.dist --warning-severity=1",
-    "cs:report": "phpcs --standard=phpcs.xml.dist --report=source",
-    "format": "phpcbf --standard=phpcs-format.xml.dist",
-    "format:check": "phpcs --standard=phpcs-format.xml.dist --report=summary",
-    "stan": "phpstan analyse -c phpstan.neon.dist --memory-limit=1G",
-    "stubs": "test -f tools/wordpress-stubs.php || cp vendor/php-stubs/wordpress-stubs/wordpress-stubs.php tools/wordpress-stubs.php",
-    "js": "npx eslint 'assets/js/**/*.js'",
-    "js:build": "node tools/build-assets.mjs",
-    "check": [
-      "@lint",
-      "@cs",
-      "@test",
-      "@stan",
-      "@js"
-    ],
-    "cs:raw": "phpcs --standard=phpcs.xml.dist",
-    "cs:baseline": "php tools/cs-gate.php --summary",
-    "cs:accept": "php tools/cs-gate.php --update",
-    "verify:braces": "php tools/verify-brace-pass.php"
-  },
-  "scripts-descriptions": {
-    "lint": "php -l on every PHP file. Exits non-zero if any file fails (the shell one-liner this replaced could not).",
-    "cs": "The release gate. Fails only on violations NEW since .phpcs-baseline.json, so it is passable today and still catches regressions.",
-    "test": "Unit tests for the WordPress-free rule classes. Plain PHP: no Composer install and no network needed. Optional filter: php tests/run.php Money",
-    "cs:all": "The gate plus the warning backlog. Warnings must not grow.",
-    "format": "Cosmetic formatting. Run it on the files you are already touching, never across the whole tree in one commit.",
-    "stan": "PHPStan. Clean at level 1; raise the level one step at a time.",
-    "js": "ESLint on the readable JS sources. Must report 0 errors.",
-    "js:build": "Regenerate every .min.js / .min.css sibling.",
-    "check": "Everything a release must pass.",
-    "cs:raw": "Raw phpcs output, including the 172 recorded errors.",
-    "cs:baseline": "Show what the baseline currently records.",
-    "cs:accept": "Re-record the baseline. Do this after FIXING things, never to silence a failure.",
-    "verify:braces": "Prove a brace-formatting pass preserved behaviour: php tools/verify-brace-pass.php <old-ref> [<new-ref>]"
-  },
-  "config": {
-    "allow-plugins": {
-      "dealerdirect/phpcodesniffer-composer-installer": true
+    "name": "hvacb/hvacb",
+    "description": "HVACB WordPress plugin",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=7.4",
+        "wpboilerplate/wpb-updater-checker-github": "0.0.1"
     },
-    "sort-packages": true
-  }
+    "suggest": {
+        "minishlink/web-push": "Required for opt-in background Web Push on PHP 8.2+. Install with Composer on the deployment server; no custom Web Push crypto."
+    },
+    "require-dev": {
+        "squizlabs/php_codesniffer": "^3.10",
+        "wp-coding-standards/wpcs": "^3.1",
+        "phpcsstandards/phpcsextra": "^1.2",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "phpstan/phpstan": "^2.0",
+        "php-stubs/wordpress-stubs": "^6.5"
+    },
+    "scripts": {
+        "lint": "php tools/lint.php",
+        "cs": "php tools/cs-gate.php",
+        "test": "php tests/run.php",
+        "cs:all": "@php -d auto_prepend_file=tools/abspath-shim.php vendor/bin/phpcs --standard=phpcs.xml.dist --warning-severity=1",
+        "cs:report": "@php -d auto_prepend_file=tools/abspath-shim.php vendor/bin/phpcs --standard=phpcs.xml.dist --report=source",
+        "format": "@php -d auto_prepend_file=tools/abspath-shim.php vendor/bin/phpcbf --standard=phpcs-format.xml.dist",
+        "format:check": "@php -d auto_prepend_file=tools/abspath-shim.php vendor/bin/phpcs --standard=phpcs-format.xml.dist --report=summary",
+        "stan": "@php -d auto_prepend_file=tools/abspath-shim.php vendor/bin/phpstan analyse -c phpstan.neon.dist --memory-limit=1G",
+        "stubs": "test -f tools/wordpress-stubs.php || cp vendor/php-stubs/wordpress-stubs/wordpress-stubs.php tools/wordpress-stubs.php",
+        "js": "npx eslint 'assets/js/**/*.js'",
+        "js:build": "node tools/build-assets.mjs",
+        "check": [
+            "@lint",
+            "@cs",
+            "@test",
+            "@stan",
+            "@js"
+        ],
+        "cs:raw": "@php -d auto_prepend_file=tools/abspath-shim.php vendor/bin/phpcs --standard=phpcs.xml.dist",
+        "cs:baseline": "php tools/cs-gate.php --summary",
+        "cs:accept": "php tools/cs-gate.php --update",
+        "verify:braces": "php tools/verify-brace-pass.php"
+    },
+    "scripts-descriptions": {
+        "lint": "php -l on every PHP file. Exits non-zero if any file fails (the shell one-liner this replaced could not).",
+        "cs": "The release gate. Fails only on violations NEW since .phpcs-baseline.json, so it is passable today and still catches regressions.",
+        "test": "Unit tests for the WordPress-free rule classes. Plain PHP: no Composer install and no network needed. Optional filter: php tests/run.php Money",
+        "cs:all": "The gate plus the warning backlog. Warnings must not grow.",
+        "format": "Cosmetic formatting. Run it on the files you are already touching, never across the whole tree in one commit.",
+        "stan": "PHPStan. Clean at level 1; raise the level one step at a time.",
+        "js": "ESLint on the readable JS sources. Must report 0 errors.",
+        "js:build": "Regenerate every .min.js / .min.css sibling.",
+        "check": "Everything a release must pass.",
+        "cs:raw": "Raw phpcs output, including the 172 recorded errors.",
+        "cs:baseline": "Show what the baseline currently records.",
+        "cs:accept": "Re-record the baseline. Do this after FIXING things, never to silence a failure.",
+        "verify:braces": "Prove a brace-formatting pass preserved behaviour: php tools/verify-brace-pass.php <old-ref> [<new-ref>]"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "automattic/jetpack-autoloader": true
+        },
+        "sort-packages": true
+    }
 }

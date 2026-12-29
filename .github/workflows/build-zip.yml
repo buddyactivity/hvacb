@@ -4,21 +4,23 @@ name: Build release zip
 #   push to main  -> an artifact, so a broken zip is caught on the commit that broke it
 #   push of a tag -> the same zip, attached to that tag's GitHub release
 #
-# Adapted from acrossaico/acrossai-mcp-manager. Three of its steps are deliberately
-# absent, because they describe that plugin and not this one:
+# Adapted from acrossaico/acrossai-mcp-manager. Two of its steps are deliberately absent,
+# because they describe that plugin and not this one:
 #
-#   composer install --no-dev   HVACB's production `require` is `php: >=7.4` and nothing
-#                               else, and classes load through src/Core/Autoloader.php
-#                               (hvacb.php:45), never through Composer. A --no-dev install
-#                               would emit an autoloader no shipped file reads, so vendor/
-#                               is not built and not shipped. Everything in it -- phpcs,
-#                               phpstan, the WordPress stubs -- is tooling.
 #   vendor/autoload_packages.php check
-#                               That file is produced by the Jetpack Autoloader, which this
-#                               plugin does not use.
-#   tests/ classmap leak guard  Guards the same Jetpack-generated classmap. With no shipped
-#                               autoloader there is nothing to leak into; tests/ is excluded
-#                               from the zip below.
+#                               That file is produced by the Jetpack Autoloader as the ROOT
+#                               package's autoloader. Here jetpack-autoloader arrives only
+#                               as a transitive dependency of the update checker, so nothing
+#                               generates it and the plugin loads plain vendor/autoload.php.
+#   tests/ classmap leak guard  Guards the same Jetpack-generated classmap. HVACB's own
+#                               classes load through src/Core/Autoloader.php and composer.json
+#                               declares no autoload-dev, so there is no classmap to leak
+#                               into; tests/ is excluded from the zip below regardless.
+#
+# The --no-dev Composer install IS needed: since 3.15.1 the plugin requires
+# wpboilerplate/wpb-updater-checker-github at runtime and loads vendor/autoload.php, so
+# vendor/ is now shipped. It is built here rather than committed, and --no-dev keeps phpcs,
+# phpstan and the WordPress stubs out of the zip.
 
 on:
   push:
@@ -39,6 +41,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # --no-dev drops the tooling (phpcs, phpstan, stubs: ~119 MB) and keeps the three
+      # runtime packages: the update checker, plugin-update-checker and jetpack-autoloader.
+      - name: Install production dependencies
+        run: composer install --no-dev --prefer-dist --no-progress --optimize-autoloader
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -76,7 +83,6 @@ jobs:
           .git/
           .github/
           node_modules/
-          vendor/
           build/
           releases/
           tests/
@@ -99,12 +105,19 @@ jobs:
       # show up on a customer site.
       - name: Verify zip contents
         run: |
-          for f in hvacb/hvacb.php hvacb/uninstall.php hvacb/src/Core/Autoloader.php; do
+          for f in hvacb/hvacb.php hvacb/uninstall.php hvacb/src/Core/Autoloader.php \
+                   hvacb/vendor/autoload.php \
+                   hvacb/vendor/wpboilerplate/wpb-updater-checker-github/index.php; do
             unzip -l releases/hvacb.zip | grep -q " $f$" || { echo "::error::$f missing from the zip" >&2; exit 1; }
           done
-          if unzip -l releases/hvacb.zip | grep -qE " hvacb/(vendor|node_modules|tests|tools)/"; then
+          # The tooling must not reach a customer site even though vendor/ now ships.
+          if unzip -l releases/hvacb.zip | grep -qE " hvacb/vendor/(squizlabs|phpstan|php-stubs|phpcompatibility|phpcsstandards|wp-coding-standards|dealerdirect)/"; then
+            echo "::error::Dev tooling is present in vendor/; the install was not --no-dev." >&2
+            exit 1
+          fi
+          if unzip -l releases/hvacb.zip | grep -qE " hvacb/(node_modules|tests|tools)/"; then
             echo "::error::The zip contains a directory that must not ship." >&2
-            unzip -l releases/hvacb.zip | grep -E " hvacb/(vendor|node_modules|tests|tools)/" >&2
+            unzip -l releases/hvacb.zip | grep -E " hvacb/(node_modules|tests|tools)/" >&2
             exit 1
           fi
           echo "Zip contents verified."
