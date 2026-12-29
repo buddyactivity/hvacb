@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       HVACB
  * Description:       Bookings, customers, orders, plans and rewards for service businesses.
- * Version:           3.15.4
+ * Version:           3.15.5
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            HVACB
@@ -27,7 +27,7 @@ if ( defined( 'HVACB_VERSION' ) ) {
 	return;
 }
 
-define( 'HVACB_VERSION', '3.15.4' );
+define( 'HVACB_VERSION', '3.15.5' );
 define( 'HVACB_FILE', __FILE__ );
 define( 'HVACB_PATH', plugin_dir_path( __FILE__ ) );
 define( 'HVACB_URL', plugin_dir_url( __FILE__ ) );
@@ -37,6 +37,25 @@ define( 'HVACB_MIN_PHP', '7.4' );
 // Composer carries one runtime dependency: the GitHub update checker. Guarded because
 // vendor/ is built at release time and is absent from a plain checkout of the repository,
 // where the plugin still has to load.
+if ( ! is_readable( __DIR__ . '/vendor/autoload.php' ) ) {
+	// Without vendor/ there is no update checker, and the plugin otherwise carries on working
+	// perfectly while never mentioning an update again. That silence is how a copy installed
+	// from a source archive goes unnoticed, so say it out loud.
+	add_action(
+		'admin_notices',
+		static function () {
+			if ( ! current_user_can( 'update_plugins' ) ) {
+				return;
+			}
+			echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'HVACB is not receiving updates.', 'hvacb' ) . '</strong> '
+				. esc_html__( 'This copy has no vendor directory, so it was installed from a source archive rather than a release build. The plugin works, but it cannot see new versions.', 'hvacb' )
+				. ' <a href="' . esc_url( 'https://github.com/buddyactivity/hvacb/releases/latest' ) . '" target="_blank" rel="noopener">'
+				. esc_html__( 'Install hvacb.zip from the latest release to restore updates.', 'hvacb' )
+				. '</a></p></div>';
+		}
+	);
+}
+
 if ( is_readable( __DIR__ . '/vendor/autoload.php' ) ) {
 	require_once __DIR__ . '/vendor/autoload.php';
 
@@ -89,5 +108,50 @@ if ( class_exists( 'WPBoilerplate_Updater_Checker_Github' ) ) {
 			// that can no longer see its own updates.
 			'release-assets' => true,
 		)
+	);
+
+	// Refuse any update that is not a GitHub release asset.
+	//
+	// plugin-update-checker is told to PREFER release assets, not to require them, and with
+	// that preference it silently falls back to GitHub's generated source archive when a
+	// release carries no matching asset (the REQUIRE_RELEASE_ASSETS branch in
+	// Puc/v6p0/Vcs/GitHubApi.php). That archive has no vendor/ directory, so installing it
+	// would delete this very update checker and the site would never see another version --
+	// which is precisely what happened between 3.15.2 and 3.15.3.
+	//
+	// The package calls enableReleaseAssets() with no arguments and offers no way to pass
+	// REQUIRE_RELEASE_ASSETS, and returning null from puc_pre_inject_update is not an option
+	// either: that filter runs inside a !empty($update) block whose next line calls
+	// $update->toWpFormat() unconditionally. Dropping the entry from the transient instead
+	// turns "install an update that breaks updating" into "offer no update", which is the
+	// safe way to fail.
+	add_filter(
+		'site_transient_update_plugins',
+		static function ( $value ) {
+			if ( ! is_object( $value ) || empty( $value->response ) || ! is_array( $value->response ) ) {
+				return $value;
+			}
+
+			$file = plugin_basename( __FILE__ );
+			if ( ! isset( $value->response[ $file ] ) ) {
+				return $value;
+			}
+
+			$package = isset( $value->response[ $file ]->package ) ? (string) $value->response[ $file ]->package : '';
+
+			// The two forms GitHub serves an asset as: the public browser download, and the
+			// REST asset endpoint used when the checker authenticates against a private repo.
+			$is_release_asset = (bool) preg_match(
+				'#^https://(github\.com/[^/]+/[^/]+/releases/download/|api\.github\.com/repos/[^/]+/[^/]+/releases/assets/)#',
+				$package
+			);
+
+			if ( ! $is_release_asset ) {
+				unset( $value->response[ $file ] );
+			}
+
+			return $value;
+		},
+		100
 	);
 }

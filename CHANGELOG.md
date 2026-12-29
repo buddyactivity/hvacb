@@ -1,3 +1,8 @@
+## 3.15.5 — 29 Dec 2026
+
+- An update is now refused unless it is a GitHub release asset. plugin-update-checker is told to *prefer* release assets, and with that preference it falls back silently to GitHub's generated source archive when a release carries no matching asset. That archive has no `vendor/`, so taking it would delete the update checker and the site would never see another version — what happened between 3.15.2 and 3.15.3. A release published without its zip now offers nothing instead of breaking every site that takes it.
+- A copy with no `vendor/` directory now says so, in an admin notice shown to anyone who can update plugins, with a link to the latest release. Previously such a copy worked perfectly and simply never mentioned an update again, so the state was invisible.
+
 ## 3.15.4 — 29 Dec 2026
 
 - No functional change. Published to confirm the GitHub update path keeps working after an update has been applied, which 3.15.3 could not prove on its own: 3.15.3 was installed over a build that still carried the old settings, so this is the first release reached from one that updates from a release asset.
