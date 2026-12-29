@@ -4,7 +4,8 @@
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
   "require": {
-    "php": ">=7.4"
+    "php": ">=7.4",
+    "wpboilerplate/wpb-updater-checker-github": "0.0.1"
   },
   "suggest": {
     "minishlink/web-push": "Required for opt-in background Web Push on PHP 8.2+. Install with Composer on the deployment server; no custom Web Push crypto."
@@ -57,9 +58,12 @@
     "cs:accept": "Re-record the baseline. Do this after FIXING things, never to silence a failure.",
     "verify:braces": "Prove a brace-formatting pass preserved behaviour: php tools/verify-brace-pass.php <old-ref> [<new-ref>]"
   },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
   "config": {
     "allow-plugins": {
-      "dealerdirect/phpcodesniffer-composer-installer": true
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "automattic/jetpack-autoloader": true
     },
     "sort-packages": true
   }
