@@ -1,3 +1,9 @@
+## 3.15.6 — 29 Dec 2026
+
+- HVACB now names the plugins it works with when one of them is missing, instead of leaving the owner to guess. Switching FluentCart, myCred, MailerPress and Bit CRM off together was tested on a live site and HVACB did not fail: every integration is guarded, so there was never a fatal error to fix. What there was instead was silence — the Payments screen said only "The store is unavailable", booking submission was blocked with no explanation, and the storefront rendered an empty page, none of which name a plugin or say what to do.
+- Missing FluentCart is reported on every admin screen, because bookings cannot be taken without it: a booking is stored as a store order. Missing myCred, MailerPress or Bit CRM is reported only on HVACB screens and the plugins list, each saying which single feature is switched off, because a site may have gone without them deliberately.
+- Each entry carries an Activate link when the plugin is already installed, an Install link when it is not, and no link at all when the current user may not do either.
+
 ## 3.15.5 — 29 Dec 2026
 
 - An update is now refused unless it is a GitHub release asset. plugin-update-checker is told to *prefer* release assets, and with that preference it falls back silently to GitHub's generated source archive when a release carries no matching asset. That archive has no `vendor/`, so taking it would delete the update checker and the site would never see another version — what happened between 3.15.2 and 3.15.3. A release published without its zip now offers nothing instead of breaking every site that takes it.

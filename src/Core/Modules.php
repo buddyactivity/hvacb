@@ -47,6 +47,10 @@ final class Modules {
         \HVACB\Marketing\OccasionCalendar::register();
         \HVACB\Account\Account::register();
         \HVACB\Profiles\Profiles::register();
+        // Names the plugins HVACB integrates with when one is missing. Not a crash guard --
+        // every integration is already guarded -- but without it a site with no store reports
+        // only "The store is unavailable" and an empty storefront, naming nothing.
+        Dependencies::register();
         // Platform brand (HVACB or Gatiy): logo, icons, and the administrator screen that chooses it.
         PlatformBrand::register();
         \HVACB\Admin\PlatformBrandPage::register();
