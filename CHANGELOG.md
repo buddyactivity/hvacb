@@ -1,3 +1,7 @@
+## 3.15.4 — 29 Dec 2026
+
+- No functional change. Published to confirm the GitHub update path keeps working after an update has been applied, which 3.15.3 could not prove on its own: 3.15.3 was installed over a build that still carried the old settings, so this is the first release reached from one that updates from a release asset.
+
 ## 3.15.3 — 29 Dec 2026
 
 - Updates now install the zip attached to each GitHub release rather than GitHub's generated source archive. The archive is built from the repository, where `vendor/` is not committed, so updating through it would have removed the update checker and left a plugin that could no longer see its own updates. No other behaviour changed: this release exists to exercise the update path end to end.
