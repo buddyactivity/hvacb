@@ -27,7 +27,7 @@ final class ChallengesPage {
 	}
 
 	private static function guard( string $nonce ): void {
-		if ( 'POST' !== (string) ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! current_user_can( 'hvacb_manage_challenges' ) ) {
+		if ( 'POST' !== strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) ) || ! current_user_can( 'hvacb_manage_challenges' ) ) {
 			wp_die( esc_html__( 'Not allowed.', 'hvacb' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( $nonce );

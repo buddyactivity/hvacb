@@ -130,7 +130,7 @@ final class GiveRewardPage {
 	/* ------------------------------------------------------------ guards */
 
 	private static function guard( string $nonce_action ): void {
-		if ( 'POST' !== (string) ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! is_user_logged_in() ) {
+		if ( 'POST' !== strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) ) || ! is_user_logged_in() ) {
 			wp_die( esc_html__( 'Not allowed.', 'hvacb' ), '', array( 'response' => 403 ) );
 		}
 		check_admin_referer( $nonce_action );

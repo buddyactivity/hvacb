@@ -288,9 +288,11 @@ final class BookingsPage {
 
 	private static function notices() {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only notices
-		$error = isset( $_GET['hvacb_bl_error'] ) ? $_GET['hvacb_bl_error'] : ( isset( $_GET['hvacb_error'] ) ? $_GET['hvacb_error'] : '' );
+		$error = isset( $_GET['hvacb_bl_error'] )
+			? sanitize_text_field( wp_unslash( $_GET['hvacb_bl_error'] ) )
+			: ( isset( $_GET['hvacb_error'] ) ? sanitize_text_field( wp_unslash( $_GET['hvacb_error'] ) ) : '' );
 		if ( '' !== $error ) {
-			echo '<div class="notice notice-error inline"><p>' . esc_html( rawurldecode( sanitize_text_field( wp_unslash( $error ) ) ) ) . '</p></div>';
+			echo '<div class="notice notice-error inline"><p>' . esc_html( rawurldecode( $error ) ) . '</p></div>';
 		}
 		if ( isset( $_GET['hvacb_bl_done'] ) ) {
 			$n      = isset( $_GET['hvacb_bl_n'] ) ? absint( $_GET['hvacb_bl_n'] ) : 0;

@@ -50,7 +50,7 @@ final class ProfileAdmin {
 			echo '<div class="notice notice-success"><p>' . esc_html__( 'Saved.', 'hvacb' ) . '</p></div>';
 		}
 		if ( isset( $_GET['fixed'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$ok = '1' === (string) $_GET['fixed']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$ok = '1' === sanitize_text_field( wp_unslash( $_GET['fixed'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			echo '<div class="notice notice-' . ( $ok ? 'success' : 'error' ) . '"><p>' . esc_html( $ok ? __( 'Done. Nothing was deleted.', 'hvacb' ) : __( 'That could not be done. Check that the units are active, belong to one customer, and the email is valid.', 'hvacb' ) ) . '</p></div>';
 		}
 		/* translators: 1: Booking rules link, 2: Booking catalogue link */

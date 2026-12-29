@@ -198,7 +198,11 @@ final class BookingProfileCard {
 		$do      = sanitize_key( wp_unslash( $_POST['do'] ?? '' ) );
 		$key     = preg_replace( '/[^0-9:]/', '', (string) wp_unslash( $_POST['unit'] ?? '' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		$visit   = ProfileStore::visits_for( $id )[ $key ] ?? null;
-		$profile = 'confirm' === $do ? (int) ( $_POST['shown'] ?? 0 ) : (int) ( $_POST['profile'] ?? ( $visit['profile_id'] ?? 0 ) );
+		if ( 'confirm' === $do ) {
+			$profile = isset( $_POST['shown'] ) ? (int) $_POST['shown'] : 0;
+		} else {
+			$profile = isset( $_POST['profile'] ) ? (int) $_POST['profile'] : (int) ( $visit['profile_id'] ?? 0 );
+		}
 		$result  = 'hvacb_unit_saved';
 		if ( 'warranty' === $do ) {
 			$slot = ProfileService::slots( ( new BookingRepository() )->items( $id ) )[ $key ] ?? null;

@@ -138,7 +138,7 @@ final class WorkflowActionLinks {
 			! is_array( $b ) || ! self::eligible_user( $user, $b, $kind ) || ! self::eligible_booking( $b, $kind ) ) {
 			wp_die( esc_html__( 'This link is invalid, expired or no longer applicable. Open the booking in HVACB.', 'hvacb' ), '', array( 'response' => 403 ) );
 		}
-		if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) ) {
+		if ( 'POST' === strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) ) ) ) {
 			$decision = sanitize_key( (string) ( $_POST['decision'] ?? '' ) );
 			// "Need more time" on the completion prompt: reschedule the prompt, do not complete anything, and use up this one-use link.
 			if ( 'service_complete' === $kind && 0 === strpos( $decision, 'extend_' ) ) {
