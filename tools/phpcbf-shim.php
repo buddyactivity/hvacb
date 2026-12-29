@@ -22,4 +22,36 @@ defined( 'ABSPATH' ) || define( 'ABSPATH', '/' );
 // sniffs unloadable on CI ("Referenced sniff \"WordPress.DB.PreparedSQL\" does not exist",
 // exit code 3) while PHPCompatibility 9.3.5, which does not use PHPCSUtils, resolved fine.
 $GLOBALS['_composer_autoload_path'] = __DIR__ . '/../vendor/autoload.php';
+// installed_paths is normally persisted into vendor/squizlabs/php_codesniffer/CodeSniffer.conf
+// by dealerdirect/phpcodesniffer-composer-installer, which does it by invoking phpcs during
+// `composer install`. By that point the update checker's index.php is already in Composer's
+// autoload.files, so that invocation exits silently and the file is never written -- while the
+// installer still reports "installed_paths set to ...". A developer who installed before the
+// package was added keeps a working conf and sees nothing wrong; CI starts from a clean
+// vendor/ and every external standard is missing ("Referenced sniff \"PHPCompatibilityWP\"
+// does not exist", exit code 3). Passing the paths per run removes the dependency on that
+// persisted state entirely, so a fresh clone behaves like a warm one.
+$hvacb_standards = array();
+foreach ( array(
+	'phpcompatibility/php-compatibility',
+	'phpcompatibility/phpcompatibility-paragonie',
+	'phpcompatibility/phpcompatibility-wp',
+	'phpcsstandards/phpcsextra',
+	'phpcsstandards/phpcsutils',
+	'wp-coding-standards/wpcs',
+) as $hvacb_standard ) {
+	$hvacb_dir = __DIR__ . '/../vendor/' . $hvacb_standard;
+	if ( is_dir( $hvacb_dir ) ) {
+		$hvacb_standards[] = $hvacb_dir;
+	}
+}
+if ( array() !== $hvacb_standards ) {
+	$argv[]          = '--runtime-set';
+	$argv[]          = 'installed_paths';
+	$argv[]          = implode( ',', $hvacb_standards );
+	$argc            = count( $argv );
+	$_SERVER['argv'] = $argv;
+	$_SERVER['argc'] = $argc;
+}
+
 require __DIR__ . '/../vendor/squizlabs/php_codesniffer/bin/phpcbf';
