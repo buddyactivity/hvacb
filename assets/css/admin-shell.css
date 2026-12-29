@@ -1,0 +1,450 @@
+/*
+ * The business's wp-admin: logo and colours come from AdminTheme (custom properties on the body),
+ * so every business sees its own look. Scoped to body.hvacb-business-admin; the standard admin bar
+ * height is kept on purpose, so plugin screens that pin their own header under it are not disturbed.
+ */
+body.hvacb-business-admin{
+	--hv-accent:#2271B1;--hv-on-accent:#fff;--hv-nav:#1D2433;--hv-nav-deep:#161B28;--hv-nav-active:#323A4D;--hv-nav-text:#DCE1EA;
+	--hv-canvas:#F6F7F9;--hv-line:#E3E6EB;
+	background:var(--hv-canvas);
+	font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+
+/* ---- Top bar: white, only the site link and the account on the right ---- */
+body.hvacb-business-admin #wpadminbar{background:#fff;color:#3c4858;border-bottom:1px solid var(--hv-line);box-shadow:none}
+body.hvacb-business-admin #wpadminbar .ab-item,
+body.hvacb-business-admin #wpadminbar a.ab-item,
+body.hvacb-business-admin #wpadminbar>#wp-toolbar span.ab-label{color:#3c4858}
+body.hvacb-business-admin #wpadminbar .ab-top-menu>li:hover>.ab-item,
+body.hvacb-business-admin #wpadminbar .ab-top-secondary>li:hover>.ab-item,
+body.hvacb-business-admin #wpadminbar .ab-top-menu>li>.ab-item:focus,
+body.hvacb-business-admin #wpadminbar .ab-top-secondary>li>.ab-item:focus{background:#f3f5f8;color:var(--hv-accent)}
+body.hvacb-business-admin #wpadminbar #wp-admin-bar-menu-toggle .ab-icon:before{color:#3c4858}
+body.hvacb-business-admin #wpadminbar #wp-admin-bar-my-account>.ab-item{display:flex;align-items:center;gap:8px;font-weight:600}
+body.hvacb-business-admin #wpadminbar #wp-admin-bar-my-account>.ab-item img.avatar{position:static;float:none;order:2;margin:0;border-radius:50%;width:22px;height:22px}
+body.hvacb-business-admin #wpadminbar .ab-sub-wrapper{border:1px solid var(--hv-line);border-radius:0 0 10px 10px;box-shadow:0 10px 28px rgba(15,23,42,.12);overflow:hidden}
+body.hvacb-business-admin #wpadminbar .ab-submenu{background:#fff}
+body.hvacb-business-admin #wpadminbar .ab-submenu .ab-item{color:#3c4858}
+body.hvacb-business-admin #wpadminbar .ab-submenu a.ab-item:hover{color:var(--hv-accent)}
+
+/* ---- Sidebar: the business logo on top, sections below ---- */
+body.hvacb-business-admin #adminmenuback,
+body.hvacb-business-admin #adminmenuwrap,
+body.hvacb-business-admin #adminmenu{background:var(--hv-nav)}
+body.hvacb-business-admin #adminmenu:before{content:"";display:block;height:64px;margin:6px 14px 10px;background-repeat:no-repeat;background-position:left center;background-size:contain}
+body.hvacb-business-admin #adminmenu a{color:var(--hv-nav-text);font-weight:500}
+body.hvacb-business-admin #adminmenu div.wp-menu-image:before{color:var(--hv-nav-text)}
+body.hvacb-business-admin #adminmenu li.menu-top:hover,
+body.hvacb-business-admin #adminmenu li.opensub>a.menu-top,
+body.hvacb-business-admin #adminmenu li.menu-top>a.menu-top:focus{background:rgba(255,255,255,.08);color:#fff}
+body.hvacb-business-admin #adminmenu li.menu-top.wp-has-current-submenu>a.menu-top,
+body.hvacb-business-admin #adminmenu li.menu-top.current>a.menu-top{background:var(--hv-nav-active);color:#fff;box-shadow:inset 3px 0 0 var(--hv-accent)}
+body.hvacb-business-admin #adminmenu li.menu-top.wp-has-current-submenu div.wp-menu-image:before,
+body.hvacb-business-admin #adminmenu li.menu-top:hover div.wp-menu-image:before{color:#fff}
+body.hvacb-business-admin #adminmenu li.wp-has-current-submenu>a.wp-has-current-submenu:after,
+body.hvacb-business-admin #adminmenu li.menu-top.current>a.menu-top:after{border-right-color:var(--hv-canvas)}
+body.hvacb-business-admin #adminmenu .wp-submenu,
+body.hvacb-business-admin #adminmenu li.menu-top:hover>.wp-submenu,
+body.hvacb-business-admin #adminmenu li.opensub>.wp-submenu,
+body.hvacb-business-admin #adminmenu li.wp-has-current-submenu>.wp-submenu,
+body.hvacb-business-admin #adminmenu a.menu-top:focus+.wp-submenu{background:var(--hv-nav-deep)!important;border:0!important;box-shadow:none!important;border-radius:10px}
+body.hvacb-business-admin #adminmenu .wp-submenu a{color:var(--hv-nav-text);font-size:13px;line-height:1.35;opacity:.85}
+body.hvacb-business-admin #adminmenu .wp-submenu a:hover,
+body.hvacb-business-admin #adminmenu .wp-submenu a:focus{color:#fff;opacity:1;background:rgba(255,255,255,.07)}
+body.hvacb-business-admin #adminmenu .wp-submenu li.current>a,
+body.hvacb-business-admin #adminmenu .wp-submenu li.current>a:hover{background:var(--hv-nav-active);color:#fff;font-weight:600;opacity:1}
+body.hvacb-business-admin #collapse-menu{color:var(--hv-nav-text)}
+body.hvacb-business-admin #collapse-menu:hover{color:#fff}
+body.hvacb-business-admin.folded #adminmenu:before{height:40px;margin:6px 8px 8px;background-position:center}
+@media(min-width:783px){
+	body.hvacb-business-admin #adminmenu{padding:8px 8px 24px;margin:0;box-sizing:border-box}
+	body.hvacb-business-admin #adminmenu li.menu-top>a.menu-top{display:flex;align-items:center;min-height:44px;margin:2px 0;padding:0 6px;border-radius:10px;box-sizing:border-box}
+	body.hvacb-business-admin #adminmenu li.menu-top>a.menu-top .wp-menu-image{display:flex;align-items:center;justify-content:center;float:none;width:36px;min-width:36px;height:44px}
+	body.hvacb-business-admin #adminmenu li.menu-top>a.menu-top .wp-menu-name{padding:6px 4px;font-size:14px;line-height:1.3}
+	body.hvacb-business-admin.folded #adminmenu li.menu-top>a.menu-top{justify-content:center;padding:0}
+	/* the open section keeps its tabs inside the sidebar; the others open as a flyout on hover */
+	body.hvacb-business-admin:not(.folded) #adminmenu li.menu-top.wp-has-current-submenu>.wp-submenu{box-sizing:border-box;min-width:0!important;width:auto!important;margin:2px 0 8px;padding:6px}
+	body.hvacb-business-admin:not(.folded) #adminmenu li.menu-top:not(.wp-has-current-submenu)>.wp-submenu{left:100%!important;min-width:210px!important;width:max-content!important;max-width:280px;margin:0!important;padding:6px!important;border-left:8px solid transparent!important;background-clip:padding-box;z-index:100000;box-shadow:0 14px 34px rgba(10,20,40,.3)!important}
+	body.hvacb-business-admin #adminmenu .wp-submenu li a{padding:7px 12px;border-radius:7px}
+}
+
+/* ---- Content ---- */
+body.hvacb-business-admin #wpbody,
+body.hvacb-business-admin #wpcontent{background:var(--hv-canvas)}
+body.hvacb-business-admin #wpfooter{display:none}
+body.hvacb-business-admin .notice{border-radius:10px}
+body.hvacb-business-admin .wp-core-ui .button{border-radius:9px;box-shadow:none}
+body.hvacb-business-admin .wp-core-ui .button-primary{background:var(--hv-accent);border-color:var(--hv-accent);color:var(--hv-on-accent);box-shadow:none;text-shadow:none}
+body.hvacb-business-admin .wp-core-ui .button-primary:hover,
+body.hvacb-business-admin .wp-core-ui .button-primary:focus{filter:brightness(.92);background:var(--hv-accent);border-color:var(--hv-accent);color:var(--hv-on-accent)}
+body.hvacb-business-admin input[type=text],body.hvacb-business-admin input[type=email],body.hvacb-business-admin input[type=search],
+body.hvacb-business-admin input[type=number],body.hvacb-business-admin input[type=url],body.hvacb-business-admin input[type=tel],
+body.hvacb-business-admin select,body.hvacb-business-admin textarea{border-color:#d9dee6;border-radius:9px;box-shadow:none}
+body.hvacb-business-admin input:focus,body.hvacb-business-admin select:focus,body.hvacb-business-admin textarea:focus{border-color:var(--hv-accent);box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+/*
+ * Plain links on our screens take the brand colour. This is only a default: :where() keeps the
+ * :not() chain from adding specificity, so any component that styles its own link (a tab, a pill,
+ * a chip, an active state) wins with an ordinary selector and no !important. Before this, the chain
+ * out-ranked every component, which turned the active tab's white label into accent-on-accent.
+ */
+body.hvacb-business-admin .hvacb-admin :where(a:not(.button):not(.nav-tab):not(.hvacb-card)){color:var(--hv-accent)}
+
+/* Plugin screens keep their own look; only their logo goes (the business logo is in the sidebar) */
+body.hvacb-business-admin .fct_admin_logo_wrap{display:none!important}
+body.hvacb-business-admin .wrap{margin-top:20px}
+
+/* ---- Phones: WordPress's own menu button; make taps comfortable ---- */
+@media(max-width:782px){
+	body.hvacb-business-admin #adminmenu:before{margin:6px 14px}
+	body.hvacb-business-admin #adminmenu li.menu-top>a.menu-top{min-height:48px}
+	body.hvacb-business-admin .wrap{margin-top:12px}
+	body.hvacb-business-admin .wp-core-ui .button{min-height:40px;line-height:38px}
+}
+
+/*
+ * ---- Shared screen patterns (used first by Plans; any screen can adopt them) ----
+ * One accent: screens used to re-declare --hv-accent on .hvacb-admin, which shadowed the business colour
+ * set on the body, so links, tabs and buttons could each resolve to a different colour. Inherit it instead.
+ * --hv-accent-text is the accent darkened until it reads on white at 4.5:1 (AdminTheme::accent_text).
+ */
+body.hvacb-business-admin .hvacb-admin{--hv-accent:inherit;--hv-accent-text:inherit}
+body.hvacb-business-admin .hvacb-admin :where(a:not(.button):not(.nav-tab):not(.hvacb-card):not(.hvacb-tab)){color:var(--hv-accent-text,var(--hv-accent))}
+body.hvacb-business-admin .hvacb-admin .wp-core-ui .button-primary,
+body.hvacb-business-admin .wp-core-ui .hvacb-admin .button-primary{background:var(--hv-accent-text,var(--hv-accent));border-color:var(--hv-accent-text,var(--hv-accent));color:#fff}
+body.hvacb-business-admin .hvacb-admin :where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #1F4FD8;outline-offset:2px}
+
+/* Cards: rounder, and never touching the table above them */
+body.hvacb-business-admin .hvacb-admin .hvacb-card{border-radius:12px}
+body.hvacb-business-admin .hvacb-admin .widefat+.hvacb-card,
+body.hvacb-business-admin .hvacb-admin .hvacb-table-wrap+.hvacb-card{margin-top:24px}
+
+/* Section tabs: underline style (navigation), as opposed to .hvacb-views pills (filters) */
+.hvacb-admin .hvacb-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:20px 0 24px;border-bottom:1px solid var(--hv-line)}
+.hvacb-admin .hvacb-tabs .hvacb-tab{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;margin-bottom:-1px;border-bottom:3px solid transparent;color:#50575e;font-weight:600;text-decoration:none}
+.hvacb-admin .hvacb-tabs .hvacb-tab:hover{color:#1d2327}
+.hvacb-admin .hvacb-tabs .hvacb-tab.is-active{color:#1d2327;font-weight:700;border-bottom-color:var(--hv-accent-text,var(--hv-accent))}
+.hvacb-admin .hvacb-tabs .count{font-size:12px;background:#eceef0;color:#50575e;border-radius:999px;padding:0 8px}
+.hvacb-admin .hvacb-tabs .is-alert .count{background:var(--hv-warning-bg);color:var(--hv-warning);font-weight:700}
+
+/* Page header with actions on the right */
+.hvacb-admin .hvacb-head-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px}
+.hvacb-admin .hvacb-head-row .hvacb-sub{margin:6px 0 0;max-width:640px}
+.hvacb-admin .hvacb-head-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hvacb-admin .hvacb-head-actions form{margin:0}
+.hvacb-admin .hvacb-crumbs{font-size:13px;color:#50575e;margin:0 0 8px}
+.hvacb-admin .hvacb-crumbs a{text-decoration:none}
+
+/* Status switch: a button with role=switch, never a lone checkbox */
+.hvacb-admin .hvacb-switch{position:relative;width:40px;height:24px;padding:0;border:0;border-radius:12px;background:#6b7482;cursor:pointer;flex:0 0 auto;vertical-align:middle}
+.hvacb-admin .hvacb-switch:before{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.hvacb-admin .hvacb-switch[aria-checked=true]{background:#067647}
+.hvacb-admin .hvacb-switch[aria-checked=true]:before{transform:translateX(16px)}
+@media (prefers-reduced-motion:reduce){.hvacb-admin .hvacb-switch:before{transition:none}}
+
+/* Controls on form pages: one family, 40px high, 3:1 border */
+body.hvacb-business-admin .hvacb-form input[type=text],body.hvacb-business-admin .hvacb-form input[type=email],
+body.hvacb-business-admin .hvacb-form input[type=search],body.hvacb-business-admin .hvacb-form input[type=number],
+body.hvacb-business-admin .hvacb-form input[type=url],body.hvacb-business-admin .hvacb-form input[type=tel],
+body.hvacb-business-admin .hvacb-form input[type=date],body.hvacb-business-admin .hvacb-form select{height:40px;min-height:40px;border:1px solid #8a93a1;border-radius:8px;padding:0 12px;font-size:14px;line-height:1.2;box-shadow:none;color:#1d2327;background-color:#fff}
+body.hvacb-business-admin .hvacb-form select{padding-right:32px}
+body.hvacb-business-admin .hvacb-form input[type=number]{width:84px}
+body.hvacb-business-admin .hvacb-form .wp-core-ui .button,body.hvacb-business-admin .hvacb-form .button{min-height:40px;line-height:38px;padding:0 16px;font-weight:600}
+.hvacb-form .hvacb-field-err{color:#a12a2a;font-size:13px;margin:6px 0 0}
+.hvacb-form input[aria-invalid=true]{border-color:#a12a2a!important}
+
+/* ---- Loading indicators: top progress bar while moving between screens (bar element added by admin-shell.js) ---- */
+#hvacb-topbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:100000;background:var(--hv-accent,#2271B1);box-shadow:0 0 8px var(--hv-accent,#2271B1);opacity:0;pointer-events:none;transition:opacity .2s}
+#hvacb-topbar.on{opacity:1;animation:hvacb-topbar 8s cubic-bezier(.1,.6,.2,1) forwards}
+@keyframes hvacb-topbar{0%{width:0}60%{width:80%}100%{width:94%}}
+@keyframes hvacb-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#hvacb-topbar.on{animation-duration:20s}}
+
+/* ---- Bit CRM (Customers screen): no vendor branding ---- */
+/* first-paint loader: the Bit CRM logo + welcome text become a spinner */
+body.hvacb-business-admin #bit-apps-root > div:has(> img.bit-logo){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+body.hvacb-business-admin #bit-apps-root > div:has(> img.bit-logo) > *{display:none!important}
+body.hvacb-business-admin #bit-apps-root > div:has(> img.bit-logo)::before{content:"";width:44px;height:44px;border:4px solid rgba(0,0,0,.1);border-top-color:var(--hv-accent,#2271B1);border-radius:50%;animation:hvacb-spin .8s linear infinite}
+body.hvacb-business-admin #bit-apps-root > div:has(> img.bit-logo)::after{content:"Loading\2026";color:#50575e;font-size:14px}
+/* header logo: a link wrapping svg[aria-label="Bit CRM"] */
+body.hvacb-business-admin #bit-apps-root a:has(> svg[aria-label="Bit CRM"]),
+body.hvacb-business-admin #bit-apps-root svg[aria-label="Bit CRM"],
+body.hvacb-business-admin #bit-apps-root img.bit-logo,
+body.hvacb-business-admin #bit-apps-root img[src$="/logo.svg"],
+body.hvacb-business-admin .hvacb-wl-hide{display:none!important}
+/* progress bar finishing: fill to the end, then fade */
+#hvacb-topbar.done{animation:none;width:100%;opacity:0;transition:width .15s ease-out,opacity .3s .15s}
+
+/*
+ * ---- Sidebar: one section open at a time (assets/js/admin-nav.js; the server adds li.hvacb-active) ----
+ * li.hvacb-active is the section the screen belongs to. WordPress marks it as current itself; this makes it look
+ * and open the same even if it does not, and lets the script switch sections instantly on a click. Sections that
+ * are not open keep the hover flyout above. Desktop only: phones, the folded sidebar and the auto-folded sidebar
+ * (960px and below) stay as WordPress draws them. The extra :not() keeps this ahead of the flyout rule.
+ */
+@media(min-width:961px){
+	body.hvacb-business-admin:not(.folded) #adminmenu li.menu-top.hvacb-active:not(.wp-has-current-submenu)>.wp-submenu{position:relative!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;display:block!important;box-sizing:border-box;min-width:0!important;width:auto!important;max-width:none!important;margin:2px 0 8px!important;padding:6px!important;border-left:0!important;box-shadow:none!important;z-index:auto}
+	body.hvacb-business-admin #adminmenu li.menu-top.hvacb-active:not(.wp-has-current-submenu)>a.menu-top{background:var(--hv-nav-active);color:#fff;box-shadow:inset 3px 0 0 var(--hv-accent)}
+	body.hvacb-business-admin #adminmenu li.menu-top.hvacb-active:not(.wp-has-current-submenu) div.wp-menu-image:before{color:#fff}
+	body.hvacb-business-admin #adminmenu li.menu-top[id^="menu-hvacb-sec-"] .wp-menu-arrow{display:none}
+	/* the tabs of the section you just opened slide in; only on a click, never when a page loads */
+	body.hvacb-business-admin:not(.folded) #adminmenu li.menu-top.hvacb-switching>.wp-submenu{animation:hvacb-sub-in .16s ease-out}
+}
+@keyframes hvacb-sub-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* while the next screen loads the content dims a little, so the click is clearly taken */
+body.hvacb-business-admin #wpbody{transition:opacity .15s ease}
+body.hvacb-business-admin.hvacb-nav-pending #wpbody{opacity:.55}
+@media (prefers-reduced-motion:reduce){
+	body.hvacb-business-admin #wpbody{transition:none}
+	body.hvacb-business-admin:not(.folded) #adminmenu li.menu-top.hvacb-switching>.wp-submenu{animation:none}
+}
+
+/*
+ * ---- Sidebar spacing: room to breathe ----
+ * More space between the main items, around the open section's panel, and between its tabs. Heights and gaps only;
+ * the sidebar width is not touched. Later than the rules above on purpose, so it wins at equal strength.
+ */
+@media(min-width:783px){
+	body.hvacb-business-admin #adminmenu:before{margin-bottom:16px}
+	body.hvacb-business-admin #adminmenu li.menu-top{margin:0 0 6px}
+	body.hvacb-business-admin #adminmenu li.menu-top>a.menu-top{min-height:46px;margin:0}
+	/* the open section: a little air above and below its panel, and inside it */
+	body.hvacb-business-admin:not(.folded) #adminmenu li.menu-top.wp-has-current-submenu>.wp-submenu{margin:6px 0 12px;padding:8px}
+	body.hvacb-business-admin:not(.folded) #adminmenu li.menu-top.hvacb-active:not(.wp-has-current-submenu)>.wp-submenu{margin:6px 0 12px!important;padding:8px!important}
+	/* the tabs: taller rows with a gap between them */
+	body.hvacb-business-admin #adminmenu .wp-submenu li{margin:0 0 3px}
+	body.hvacb-business-admin #adminmenu .wp-submenu li:last-child{margin-bottom:0}
+	body.hvacb-business-admin #adminmenu .wp-submenu li a{padding:10px 14px;line-height:1.4}
+}
+
+/*
+ * ---- Polish ----
+ */
+
+/* Moving between screens: a short cross-fade, with the sidebar and the top bar held still so only the page changes.
+ * Browsers that do not support it (or people who ask for less motion) just load the next screen as before. */
+@view-transition{navigation:auto}
+body.hvacb-business-admin #adminmenuback{view-transition-name:hvacb-side-back}
+body.hvacb-business-admin #adminmenuwrap{view-transition-name:hvacb-side}
+body.hvacb-business-admin #wpadminbar{view-transition-name:hvacb-bar}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.14s}
+@media (prefers-reduced-motion:reduce){
+	::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+/* the cross-fade already shows the click was taken, so the dimming is only for browsers without it */
+@supports (view-transition-name:none){
+	body.hvacb-business-admin.hvacb-nav-pending #wpbody{opacity:1}
+}
+
+/* Hover flyouts ease in instead of snapping open */
+@keyframes hvacb-fly-in{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+@media(min-width:961px){
+	body.hvacb-business-admin:not(.folded) #adminmenu li.menu-top.opensub:not(.wp-has-current-submenu):not(.hvacb-active)>.wp-submenu{animation:hvacb-fly-in .14s ease-out}
+}
+@media (prefers-reduced-motion:reduce){
+	body.hvacb-business-admin:not(.folded) #adminmenu li.menu-top.opensub>.wp-submenu{animation:none}
+}
+
+/* Keyboard: a clear ring on whatever has focus in the sidebar */
+body.hvacb-business-admin #adminmenu a:focus-visible{outline:2px solid #fff;outline-offset:-2px;box-shadow:none}
+
+/* Counts next to Today, Bookings and Messages & alerts */
+body.hvacb-business-admin #adminmenu .hvacb-badge{display:inline-block;box-sizing:border-box;min-width:20px;height:20px;padding:0 6px;margin-left:8px;border-radius:10px;background:#f5a524;color:#1d2433;font-size:11px;font-weight:700;line-height:20px;text-align:center;vertical-align:middle;opacity:1}
+
+/* Dashboard cards: an even grid with room between them, and a soft lift on hover */
+body.hvacb-business-admin .hvacb-admin .hvacb-cards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important;gap:16px!important}
+body.hvacb-business-admin .hvacb-admin .hvacb-cards a.hvacb-card{padding:16px 18px;transition:box-shadow .15s ease,transform .15s ease}
+body.hvacb-business-admin .hvacb-admin .hvacb-cards a.hvacb-card:hover{box-shadow:0 6px 18px rgba(15,23,42,.10);transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){
+	body.hvacb-business-admin .hvacb-admin .hvacb-cards a.hvacb-card{transition:none}
+	body.hvacb-business-admin .hvacb-admin .hvacb-cards a.hvacb-card:hover{transform:none}
+}
+
+/* ---- 22 Nov 2026: no top bar for the team; Log out lives in the sidebar ---- */
+#hvacb-menu-toggle{display:none}
+@media(max-width:782px){
+	body.hvacb-business-admin.hvacb-no-bar #hvacb-menu-toggle{display:flex;position:fixed;top:8px;left:8px;z-index:100001;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid var(--hv-line);border-radius:10px;background:#fff;color:#3c4858;box-shadow:0 2px 8px rgba(15,23,42,.12);padding:0;cursor:pointer}
+	body.hvacb-business-admin.hvacb-no-bar #wpbody{padding-top:56px}
+}
+body.hvacb-business-admin #adminmenu li.hvacb-logout{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+
+/* ---- 25 Nov 2026: folded sidebar on tablets (iPad). WordPress folds the menu to 36px by itself at 960px and below; the
+ * sidebar padding pushed the icons out of that narrow column (cut off) and the logo area stayed empty. ---- */
+@media(min-width:783px){
+	body.hvacb-business-admin.folded #adminmenu{padding:8px 0 24px}
+	body.hvacb-business-admin.folded #adminmenu li.menu-top>a.menu-top .wp-menu-image{margin:0}
+}
+@media(min-width:783px) and (max-width:960px){
+	body.hvacb-business-admin.auto-fold #adminmenu{padding:8px 0 24px}
+	body.hvacb-business-admin.auto-fold #adminmenu:before{background-image:none;height:12px;margin:8px 0}
+	body.hvacb-business-admin.auto-fold #adminmenu li.menu-top>a.menu-top{justify-content:center;padding:0}
+	body.hvacb-business-admin.auto-fold #adminmenu li.menu-top>a.menu-top .wp-menu-image{margin:0}
+}
+
+/* ---- 25 Nov 2026: Bookings list on tablets (iPad). Same cards as the phone, copied from admin-mobile.css. ---- */
+/* ---- Bookings list: each booking is a compact card that shows what the team needs without opening it ---- */
+@media (min-width:783px) and (max-width:1320px){
+	/* page head: the title only (the intro line and the spreadsheet export are desktop jobs) */
+	/* view tabs: tighter */
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-tabs{gap:0 14px;padding:0 12px}
+	body.hvacb-business-admin .hvacb-admin a.hvacb-bl-tab,
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-more>summary{padding:9px 2px 10px;font-size:13.5px}
+	/* search on its own line, the two filters share the next line */
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-toolbar{padding:12px;gap:8px}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-toolbar .hvacb-bl-search{flex:1 1 100%;max-width:none}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-toolbar select{flex:1 1 40%;min-width:0;max-width:none;height:38px}
+	/* footer: no rows-per-page choice on a phone */
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-per{display:none!important}
+
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-scroll{overflow:visible;border-top:0;padding:4px 12px 0}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table,
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table.fixed{display:block!important;width:100%!important;min-width:0!important;table-layout:auto!important;background:none;border:0;box-shadow:none}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table thead{display:none!important}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody{display:block!important}
+	/* the card: a wrapping row; every cell is full width unless set below */
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr:not(.no-items){display:flex!important;flex-wrap:wrap;align-items:flex-start;gap:8px 10px;margin:0 0 10px;padding:12px 14px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.05);cursor:pointer}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr.no-items{display:block!important}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr.no-items td{display:block!important;padding:16px 4px!important;border:0!important}
+	/* the tick box is not needed on a phone */
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr:not(.no-items) .check-column,
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr:not(.no-items) th{display:none!important}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr:not(.no-items) td{display:block!important;position:static!important;box-sizing:border-box;flex:1 1 100%;width:100%!important;min-width:0!important;max-width:100%;margin:0!important;padding:0!important;border:0!important;background:none!important;text-align:left;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table .toggle-row{display:none!important}
+	/* WordPress's own label for each cell: off, then back on for when and team */
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr td:before{content:none!important;display:none!important}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr td.column-when:before,
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr td.column-team:before{content:attr(data-colname)!important;display:block!important;position:static!important;width:auto!important;margin:0 0 2px!important;padding:0!important;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#64748b}
+	/* order: number and total, status and next step, customer, service, when and team, payment */
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr td.column-booking{order:1;flex:1 1 50%;width:auto!important}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr td.column-total{order:2;flex:0 0 auto;width:auto!important;text-align:right;font-size:16px;font-weight:700;white-space:nowrap}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr td.column-status{order:3}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr td.column-customer{order:4}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr td.column-services{order:5}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr td.column-when{order:6;flex:1 1 40%;width:auto!important}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr td.column-team{order:7;flex:1 1 40%;width:auto!important}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr td.column-payment{order:8;display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 10px}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bookings-table .hvacb-bl-bar{display:none}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bookings-table .hvacb-cell-sub{display:block;margin:0}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bookings-table .hvacb-bl-id{font-size:16px;white-space:nowrap}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bookings-table .hvacb-badge{white-space:normal}
+	/* customer: no round initials, name then number with call and message at the right */
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-avatar{display:none}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-person-text{flex:1}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-phone{justify-content:space-between}
+	/* actions: the whole card opens the booking, so View is dropped; Confirm and Take stay as buttons */
+	body.hvacb-business-admin .hvacb-admin .hvacb-bookings-table .row-actions{display:flex!important;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;opacity:1!important;position:static!important;left:auto!important}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bookings-table .row-actions .view{display:none!important}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bookings-table .row-actions span{display:inline-flex;margin:0;padding:0;font-size:0}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bookings-table .row-actions a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-size:14px;font-weight:600;text-decoration:none}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bookings-table .row-actions a.hvacb-bl-confirm{background:#067647;border-color:#067647;color:#fff!important}
+	/* the actions sit on a line of their own, after the date line of the number */
+	/* phone and message icons: a finger-sized target */
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-contact{opacity:1;gap:6px}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-contact a{width:38px;height:38px}
+	/* footer: page buttons stay tappable */
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-foot{padding:12px;gap:10px}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-page{min-width:40px;height:40px}
+}
+
+/* ---- Bookings list: the job address and its Map link ---- */
+@media (min-width:783px) and (max-width:1320px){
+	body.hvacb-business-admin .hvacb-admin .hvacb-bookings-table .hvacb-bl-addr{margin-top:4px;color:#334155;font-size:13.5px}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bookings-table a.hvacb-bl-map{display:inline-flex;align-items:center;min-height:32px;margin-left:6px;padding:0 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font-size:13px;font-weight:600;text-decoration:none}
+}
+
+@media (min-width:783px) and (max-width:1320px){
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr:not(.no-items){margin:0}
+	body.hvacb-business-admin .hvacb-admin table.hvacb-bookings-table tbody tr.no-items{grid-column:1/-1}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-tabs{gap:0 20px}
+	body.hvacb-business-admin .hvacb-admin a.hvacb-bl-tab,
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-more>summary{padding:12px 4px 13px;font-size:15px}
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-toolbar .hvacb-bl-search,
+	body.hvacb-business-admin .hvacb-admin .hvacb-bl-toolbar select{height:42px;font-size:15px}
+}
+
+/* ---- 25 Nov 2026: single booking page on tablets (iPad): same order and pinned action bar as the phone ---- */
+/* ---- Single booking page: the job and the main button first, one thumb ---- */
+@media (min-width:783px) and (max-width:1100px) and (pointer:coarse){
+	body.hvacb-business-admin .hvacb-bp{padding-bottom:12px}
+	body.hvacb-business-admin .hvacb-bp:has(.hvacb-bp-actions:not(:empty)){padding-bottom:150px}
+	body.hvacb-business-admin .hvacb-bp-crumb{margin:2px 0 8px}
+	/* header: name, then the badges, then the booking summary */
+	body.hvacb-business-admin .hvacb-bp-head{gap:10px;margin-bottom:10px}
+	body.hvacb-business-admin .hvacb-bp-line{gap:8px}
+	body.hvacb-business-admin .hvacb-bp-line h1{font-size:21px;flex:1 1 100%}
+	body.hvacb-business-admin .hvacb-bp-sub{font-size:13.5px}
+	/* the actions stay at the bottom of the screen, above the tab bar */
+	body.hvacb-business-admin .hvacb-bp-actions:empty{display:none}
+	body.hvacb-business-admin .hvacb-bp-actions:not(:empty){position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:99980;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;padding:10px 12px;background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -6px 18px rgba(16,24,40,.10)}
+	body.hvacb-business-admin .hvacb-bp-actions>form{flex:1 1 100%;display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;margin:0}
+	body.hvacb-business-admin .hvacb-bp-actions .hvacb-bp-collect{flex:1 1 100%;display:flex!important;align-items:center;gap:10px;margin:0!important;font-size:14px;line-height:1.35}
+	body.hvacb-business-admin .hvacb-bp-actions .hvacb-bp-collect input[type=checkbox]{width:22px;height:22px;flex:none;margin:0}
+	body.hvacb-business-admin .hvacb-bp-actions .button,
+	body.hvacb-business-admin .hvacb-bp-actions button.button{min-height:48px;font-size:16px;justify-content:center}
+	body.hvacb-business-admin .hvacb-bp-actions>form>button.button-primary{flex:1 1 100%;width:100%}
+	body.hvacb-business-admin .hvacb-bp-actions>.button,
+	body.hvacb-business-admin .hvacb-bp-actions>.hvacb-bp-menu{flex:1 1 40%}
+	body.hvacb-business-admin .hvacb-bp-actions>.hvacb-bp-menu>summary{width:100%;justify-content:center}
+	body.hvacb-business-admin .hvacb-bp-menu-list{top:auto;bottom:calc(100% + 8px);right:0;left:auto;min-width:220px}
+	body.hvacb-business-admin .hvacb-bp-menu-list button{min-height:46px;font-size:16px}
+	/* need more time: the choice and the button share one line */
+	body.hvacb-business-admin .hvacb-bp-moretime{flex:1 1 100%!important;display:flex!important}
+	body.hvacb-business-admin .hvacb-bp-moretime select{flex:1 1 auto;min-height:48px;font-size:16px}
+	/* page order: job, who and where, then the work, payment, notes, history */
+	body.hvacb-business-admin .hvacb-bp-grid{display:flex!important;flex-direction:column;gap:12px}
+	body.hvacb-business-admin .hvacb-bp-main,
+	body.hvacb-business-admin .hvacb-bp-rail{display:contents}
+	body.hvacb-business-admin .hvacb-bp-main>*{order:10;min-width:0}
+	body.hvacb-business-admin .hvacb-bp-main>#hvacb-job{order:1}
+	body.hvacb-business-admin .hvacb-bp-rail>*{order:3;min-width:0}
+	body.hvacb-business-admin .hvacb-bp-rail>.hvacb-bp-cust{order:2}
+	body.hvacb-business-admin .hvacb-bp-rail>.hvacb-bp-tech{order:4}
+	body.hvacb-business-admin .hvacb-bp-rail>.hvacb-bp-admin{order:30}
+	body.hvacb-business-admin .hvacb-bp-section{gap:12px}
+	/* cards and facts */
+	body.hvacb-business-admin .hvacb-bp .hvacb-card,
+	body.hvacb-business-admin .hvacb-bp .hvacb-notes-card{padding:14px}
+	body.hvacb-business-admin .hvacb-bp-facts{grid-template-columns:1fr 1fr;gap:12px}
+	body.hvacb-business-admin .hvacb-bp .hvacb-dl,
+	body.hvacb-business-admin .hvacb-bp-rail .hvacb-dl{grid-template-columns:96px minmax(0,1fr)}
+	body.hvacb-business-admin .hvacb-bp-money{grid-template-columns:1fr 1fr 1fr;gap:8px}
+	body.hvacb-business-admin .hvacb-bp-money>div{padding:10px}
+	body.hvacb-business-admin .hvacb-bp-money strong{font-size:15px}
+	body.hvacb-business-admin .hvacb-bp-totals{max-width:none}
+	/* the link pills under the next step scroll sideways instead of wrapping into rows */
+	body.hvacb-business-admin .hvacb-bp .hvacb-workspace-nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+	/* call, message and the other small buttons are finger-sized; text fields do not zoom the page */
+	body.hvacb-business-admin .hvacb-bp .button{min-height:44px}
+	body.hvacb-business-admin .hvacb-bp-cline a{display:inline-flex;align-items:center;min-height:36px}
+	body.hvacb-business-admin .hvacb-bp input[type=text],
+	body.hvacb-business-admin .hvacb-bp input[type=number],
+	body.hvacb-business-admin .hvacb-bp input[type=date],
+	body.hvacb-business-admin .hvacb-bp input[type=time],
+	body.hvacb-business-admin .hvacb-bp select,
+	body.hvacb-business-admin .hvacb-bp textarea{font-size:16px;min-height:44px}
+	body.hvacb-business-admin .hvacb-bp-options label{padding:13px 12px}
+}
+
+/* ---- Single booking page: fold the action bar down, and keep it short when open ---- */
+@media (min-width:783px) and (max-width:1100px) and (pointer:coarse){
+	body.hvacb-business-admin .hvacb-bp-actions-toggle{order:0;flex:1 1 100%;min-height:36px;margin:-4px 0 0;border:0;border-radius:8px;background:#f1f5f9;color:#334155;font-size:13.5px;font-weight:600;cursor:pointer}
+	/* open: the confirm form on top, then Reschedule and More side by side */
+	body.hvacb-business-admin .hvacb-bp-actions>form{order:1}
+	body.hvacb-business-admin .hvacb-bp-actions>.button,
+	body.hvacb-business-admin .hvacb-bp-actions>.hvacb-bp-menu{order:2}
+	body.hvacb-business-admin .hvacb-bp-actions>.button,
+	body.hvacb-business-admin .hvacb-bp-actions>.hvacb-bp-menu{min-width:0}
+	/* folded: only the handle shows */
+	body.hvacb-business-admin .hvacb-bp-actions.is-min>*:not(.hvacb-bp-actions-toggle){display:none!important}
+	body.hvacb-business-admin .hvacb-bp-actions.is-min{padding:6px 12px}
+	body.hvacb-business-admin .hvacb-bp-actions.is-min .hvacb-bp-actions-toggle{margin:0}
+	body.hvacb-business-admin.hvacb-actions-min .hvacb-bp:has(.hvacb-bp-actions:not(:empty)){padding-bottom:70px}
+}
+
+/* ---- 25 Nov 2026: loading indicator (admin-shell.js adds body.hvacb-busy a moment after a tap that opens another screen) ---- */
+#hvacb-busy{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:100002;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:#fff;box-shadow:0 4px 18px rgba(15,23,42,.28);display:none;align-items:center;justify-content:center;pointer-events:none}
+body.hvacb-busy #hvacb-busy{display:flex}
+#hvacb-busy:before{content:"";width:24px;height:24px;box-sizing:border-box;border:3px solid rgba(34,113,177,.25);border-top-color:var(--hv-accent,#2271B1);border-radius:50%;animation:hvacb-spin .7s linear infinite}
+body.hvacb-busy #wpbody{opacity:.55}
+@media (prefers-reduced-motion:reduce){#hvacb-busy:before{animation-duration:1.8s}}

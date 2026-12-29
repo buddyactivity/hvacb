@@ -1,0 +1,89 @@
+/* HVACB team alerts: the banner and the set-up sheet. Colours match the Inbox. */
+
+.hvt-banner {
+	position: fixed;
+	z-index: 100000;
+	left: 12px;
+	right: 12px;
+	bottom: 12px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+	align-items: center;
+	justify-content: space-between;
+	max-width: 560px;
+	margin-left: auto;
+	padding: 14px 16px;
+	background: #fff;
+	border: 1px solid #E3E6EB;
+	border-left: 4px solid #2271B1;
+	border-radius: 12px;
+	box-shadow: 0 8px 28px rgba(16, 24, 40, .18);
+	color: #1D2433;
+	font-size: 13px;
+}
+
+.hvt-banner[hidden], .hvt-banner [hidden], .hvt-sheet [hidden] { display: none !important; }
+
+.hvt-banner-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	flex: 1 1 220px;
+}
+
+.hvt-banner-text span { color: #5A6473; }
+
+.hvt-banner-actions { display: flex; gap: 8px; flex: none; }
+
+.hvt-sheet {
+	width: calc(100% - 32px);
+	max-width: 520px;
+	padding: 22px 22px 18px;
+	border: 0;
+	border-radius: 16px;
+	box-shadow: 0 20px 60px rgba(16, 24, 40, .35);
+	color: #1D2433;
+}
+
+.hvt-sheet::backdrop { background: rgba(16, 24, 40, .45); }
+
+.hvt-sheet h2 { margin: 0 0 6px; font-size: 18px; }
+
+.hvt-muted { margin: 0 0 14px; color: #5A6473; font-size: 13px; }
+
+.hvt-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.hvt-steps li {
+	padding: 12px 14px 12px 14px;
+	border: 1px solid #E3E6EB;
+	border-radius: 12px;
+	background: #fff;
+}
+
+.hvt-steps li[data-state="done"] { background: #F1FAF4; border-color: #C9E6D4; }
+.hvt-steps li[data-state="blocked"] { background: #F8F9FB; color: #5A6473; }
+
+.hvt-steps h3 { margin: 0 0 4px; font-size: 14px; }
+.hvt-steps li[data-state="done"] h3::after { content: " \2713"; color: #146434; }
+.hvt-steps p { margin: 0 0 8px; font-size: 13px; }
+.hvt-steps p[data-install-text] { white-space: pre-line; }
+.hvt-steps li button { margin-top: 2px; }
+
+.hvt-status { min-height: 18px; margin: 10px 0 0; font-size: 13px; color: #991B1B; }
+.hvt-status:empty { min-height: 0; margin: 0; }
+
+.hvt-foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	margin-top: 14px;
+}
+
+.hvt-foot .button-link { margin-left: auto; color: #5A6473; }
+
+@media (max-width: 782px) {
+	.hvt-banner .button, .hvt-sheet .button { min-height: 44px; }
+	.hvt-banner { max-width: none; }
+}

@@ -1,0 +1,263 @@
+{
+    "note": "Recorded PHPCS errors. tools/cs-gate.php fails when a file gains more violations of a sniff than this records. Regenerate only after FIXING things, never to make a failure go away.",
+    "generated": "2026-11-22",
+    "total": 172,
+    "by_sniff": {
+        "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 40,
+        "WordPress.Security.EscapeOutput.OutputNotEscaped": 38,
+        "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 26,
+        "WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound": 15,
+        "Generic.CodeAnalysis.EmptyStatement.DetectedCatch": 13,
+        "WordPress.WP.GlobalVariablesOverride.Prohibited": 11,
+        "WordPress.Security.EscapeOutput.ExceptionNotEscaped": 9,
+        "WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound": 8,
+        "WordPress.WP.I18n.UnorderedPlaceholdersText": 4,
+        "Squiz.Operators.IncrementDecrementUsage.Found": 4,
+        "WordPress.WP.I18n.NonSingularStringLiteralText": 3,
+        "PHPCompatibility.ParameterValues.NewHTMLEntitiesFlagsDefault.NotSet": 1
+    },
+    "files": {
+        "src/Admin/BookingRulesPage.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1
+        },
+        "src/Admin/Bookings/BookingDetail.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Admin/Bookings/BookingNotes.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 3
+        },
+        "src/Admin/Bookings/OrderConnectionReview.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1,
+            "Generic.CodeAnalysis.EmptyStatement.DetectedCatch": 1
+        },
+        "src/Admin/Bookings/QuoteAdmin.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1,
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 2,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 2
+        },
+        "src/Admin/BusinessProfilePage.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Admin/HybridBuilderPage.php": {
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1,
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 2
+        },
+        "src/Admin/LoginBranding.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1
+        },
+        "src/Admin/LoyaltyBookingPreviewPage.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1
+        },
+        "src/Admin/LoyaltyCustomerJourneyPage.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1
+        },
+        "src/Admin/LoyaltyExceptionsPanel.php": {
+            "WordPress.WP.I18n.UnorderedPlaceholdersText": 1,
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 3
+        },
+        "src/Admin/LoyaltyGrowthActiveSave.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Admin/LoyaltyPresetImport.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Admin/LoyaltyRewardsManagerPage.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 2
+        },
+        "src/Admin/LoyaltyUnifiedPage.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Admin/LoyaltyUxSections.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1
+        },
+        "src/Admin/MarketingPage.php": {
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Admin/MyHoursPage.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Admin/NotificationInboxPage.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1
+        },
+        "src/Admin/NotificationsPage.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 2
+        },
+        "src/Admin/PaymentsPage.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1
+        },
+        "src/Admin/PaymentsToCheckPage.php": {
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1,
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 2
+        },
+        "src/Admin/PermissionsPage.php": {
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Admin/PlansPage.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1
+        },
+        "src/Admin/ReputationPage.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1,
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1
+        },
+        "src/Admin/ReputationQuestionsPage.php": {
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 2,
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1
+        },
+        "src/Admin/RewardCatalogueEditor.php": {
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Admin/RewardsHubPage.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Admin/Shell.php": {
+            "WordPress.WP.GlobalVariablesOverride.Prohibited": 2
+        },
+        "src/Admin/SmartAudiencesPage.php": {
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 2,
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1
+        },
+        "src/Admin/StorefrontPage.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 5
+        },
+        "src/Admin/TeamPage.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 3
+        },
+        "src/Admin/TeamProfile.php": {
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 2
+        },
+        "src/Automation/WorkflowActionLinks.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1,
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1
+        },
+        "src/Booking/QuoteFlow.php": {
+            "WordPress.WP.I18n.UnorderedPlaceholdersText": 1,
+            "WordPress.Security.EscapeOutput.OutputNotEscaped": 1,
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 2,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 2
+        },
+        "src/Commerce/Money.php": {
+            "WordPress.Security.EscapeOutput.ExceptionNotEscaped": 2
+        },
+        "src/Commerce/OrderAdapter.php": {
+            "WordPress.Security.EscapeOutput.ExceptionNotEscaped": 1
+        },
+        "src/Growth/WinBackDelivery.php": {
+            "WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound": 1
+        },
+        "src/Identity/BookingCustomerLogin.php": {
+            "WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound": 1,
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Identity/EmailIdentity.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Identity/PortalCustomer.php": {
+            "Generic.CodeAnalysis.EmptyStatement.DetectedCatch": 1
+        },
+        "src/Integrations/BitCRM/CRMPostSync.php": {
+            "Generic.CodeAnalysis.EmptyStatement.DetectedCatch": 1
+        },
+        "src/Integrations/BitCRM/CRMRecordAccess.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 2,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 2
+        },
+        "src/Loyalty/RedemptionPipeline.php": {
+            "WordPress.Security.EscapeOutput.ExceptionNotEscaped": 1
+        },
+        "src/Marketing/MarketingActivation.php": {
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Marketing/MarketingPrograms.php": {
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Marketing/MarketingSync.php": {
+            "WordPress.Security.EscapeOutput.ExceptionNotEscaped": 1,
+            "WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound": 1,
+            "Generic.CodeAnalysis.EmptyStatement.DetectedCatch": 4
+        },
+        "src/Notifications/DomainNotificationComposer.php": {
+            "WordPress.WP.I18n.NonSingularStringLiteralText": 3
+        },
+        "src/Notifications/EmailDesignAdmin.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/Notifications/EmailDesignNativeRegression.php": {
+            "WordPress.WP.GlobalVariablesOverride.Prohibited": 5
+        },
+        "src/Notifications/EmailRequestDesignAdmin.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 2,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 2
+        },
+        "src/Notifications/NotificationComposer.php": {
+            "Generic.CodeAnalysis.EmptyStatement.DetectedCatch": 1
+        },
+        "src/Payments/Gateway/UpiManual.php": {
+            "WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound": 1
+        },
+        "src/Plans/CoverMath.php": {
+            "Squiz.Operators.IncrementDecrementUsage.Found": 2
+        },
+        "src/Plans/PlanEmail.php": {
+            "WordPress.WP.I18n.UnorderedPlaceholdersText": 2
+        },
+        "src/Plans/VisitOffers.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "src/QA/AccountRewardsGroup4BRegression.php": {
+            "WordPress.Security.EscapeOutput.ExceptionNotEscaped": 1
+        },
+        "src/QA/BookingLifecycleGroup3ARegression.php": {
+            "WordPress.Security.EscapeOutput.ExceptionNotEscaped": 3
+        },
+        "src/QA/ReleasePreflight.php": {
+            "WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound": 4
+        },
+        "src/Reputation/Cases.php": {
+            "Generic.CodeAnalysis.EmptyStatement.DetectedCatch": 2
+        },
+        "src/Reputation/Feedback.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 2,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 5
+        },
+        "src/Rest/BookingController.php": {
+            "Generic.CodeAnalysis.EmptyStatement.DetectedCatch": 1
+        },
+        "src/Storefront/Icons.php": {
+            "PHPCompatibility.ParameterValues.NewHTMLEntitiesFlagsDefault.NotSet": 1
+        },
+        "src/Storefront/Palettes.php": {
+            "Squiz.Operators.IncrementDecrementUsage.Found": 2
+        },
+        "src/Support/Currency.php": {
+            "Generic.CodeAnalysis.EmptyStatement.DetectedCatch": 1
+        },
+        "src/Support/EmailVerification.php": {
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 2,
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1
+        },
+        "src/Support/PhoneNormalizer.php": {
+            "Generic.CodeAnalysis.EmptyStatement.DetectedCatch": 1
+        },
+        "src/Support/RateLimiter.php": {
+            "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 1,
+            "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 1
+        },
+        "templates/storefront/shell.php": {
+            "WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound": 15,
+            "WordPress.WP.GlobalVariablesOverride.Prohibited": 4
+        }
+    }
+}

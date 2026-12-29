@@ -1,0 +1,526 @@
+/*
+ * HVACB admin design system ("refined light").
+ *
+ * Loaded last on every HVACB admin screen. It does two jobs:
+ *   1. defines one set of tokens and restyles the WordPress primitives (headings, buttons,
+ *      fields, tables, notices, tabs) inside .hvacb-admin;
+ *   2. brings every older per-screen stylesheet onto those tokens, so cards, tabs, pills and
+ *      buttons look the same on every screen.
+ *
+ * Rules: one dark primary action per view, colour only for status, no gradients, hairline
+ * borders, 12px card radius, 8px control radius. New screens should use the hvui-* classes
+ * at the bottom of this file instead of inventing new ones.
+ */
+
+/* ------------------------------------------------------------------ tokens */
+.hvacb-admin,
+body.hvacb-business-admin,
+body.hvacb-business-admin .hvacb-admin{
+	--ui-ink:#0F172A;
+	--ui-ink-2:#334155;
+	--ui-muted:#64748B;
+	--ui-faint:#94A3B8;
+	--ui-line:#E2E8F0;
+	--ui-line-strong:#CBD5E1;
+	--ui-canvas:#F5F6F8;
+	--ui-surface:#FFFFFF;
+	--ui-soft:#F8FAFC;
+	--ui-link:#1E3A8A;
+	--ui-focus:rgba(30,58,138,.22);
+	--ui-good:#166534; --ui-good-bg:#ECFDF3; --ui-good-line:#BBF7D0;
+	--ui-warn:#92400E; --ui-warn-bg:#FFFBEB; --ui-warn-line:#FDE68A;
+	--ui-bad:#991B1B;  --ui-bad-bg:#FEF2F2;  --ui-bad-line:#FECACA;
+	--ui-info:#1E3A8A; --ui-info-bg:#EFF4FF; --ui-info-line:#C7D7FE;
+	--ui-radius:12px;
+	--ui-radius-sm:8px;
+	--ui-shadow:0 1px 2px rgba(15,23,42,.04);
+	--ui-font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+	/* older stylesheets read these: point them all at the same palette */
+	--hv-accent:#0F172A; --hv-on-accent:#FFFFFF; --hv-accent-text:#1E3A8A;
+	--hv-ink:#0F172A; --hv-muted:#64748B; --hv-line:#E2E8F0; --hv-bg:#FFFFFF; --hv-soft:#F8FAFC; --hv-canvas:#F5F6F8;
+	--hv-success:#166534; --hv-success-bg:#ECFDF3; --hv-warning:#92400E; --hv-warning-bg:#FFFBEB;
+	--hv-info:#1E3A8A; --hv-info-bg:#EFF4FF; --hv-danger:#991B1B; --hv-danger-bg:#FEF2F2; --hv-mute:#475569; --hv-mute-bg:#F1F5F9;
+	--hvacb-accent:#0F172A;
+	--hvm-accent:#0F172A; --hvm-ink:#0F172A; --hvm-line:#E2E8F0; --hvm-muted:#64748B;
+	--hvq-accent:#0F172A; --hvq-ink:#0F172A; --hvq-line:#E2E8F0; --hvq-muted:#64748B;
+	--studio-border:#E2E8F0; --studio-ink:#0F172A; --studio-muted:#64748B;
+}
+.wrap.hvacb-admin.hvbr{--b-acc:#0F172A;--b-acc-soft:#F1F5F9;--b-ink:#0F172A;--b-mute:#64748B;--b-line:#E2E8F0;--b-soft:#F5F6F8;--b-card:#fff}
+
+/* ------------------------------------------------------------------ shell */
+body.hvacb-business-admin{background:var(--ui-canvas)}
+body.hvacb-business-admin #adminmenu li.menu-top.wp-has-current-submenu>a.menu-top,
+body.hvacb-business-admin #adminmenu li.menu-top.current>a.menu-top{box-shadow:inset 3px 0 0 #93C5FD}
+body.hvacb-business-admin #wpadminbar .ab-top-menu>li:hover>.ab-item,
+body.hvacb-business-admin #wpadminbar .ab-top-secondary>li:hover>.ab-item,
+body.hvacb-business-admin #wpadminbar .ab-submenu a.ab-item:hover{color:var(--ui-link)}
+body.hvacb-business-admin #wpfooter{display:none}
+
+/* ------------------------------------------------------------------ page frame */
+.wrap.hvacb-admin{max-width:1280px;margin:24px 28px 80px 8px;font-family:var(--ui-font);color:var(--ui-ink-2);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap.hvacb-admin *,.wrap.hvacb-admin *:before,.wrap.hvacb-admin *:after{box-sizing:border-box}
+.wrap.hvacb-admin .hvacb-page-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 6px}
+.wrap.hvacb-admin h1,
+.wrap.hvacb-admin .hvacb-page-head h1{font-size:24px;line-height:1.25;font-weight:650;letter-spacing:-.015em;color:var(--ui-ink);margin:0;padding:0}
+.wrap.hvacb-admin h2{font-size:17px;line-height:1.35;font-weight:650;letter-spacing:-.01em;color:var(--ui-ink);margin:0 0 10px}
+.wrap.hvacb-admin h3{font-size:15px;line-height:1.4;font-weight:600;color:var(--ui-ink);margin:0 0 8px}
+.wrap.hvacb-admin h4{font-size:14px;font-weight:600;color:var(--ui-ink);margin:0 0 6px}
+.wrap.hvacb-admin p{font-size:14px;line-height:1.6;color:var(--ui-ink-2)}
+.wrap.hvacb-admin .hvacb-sub,
+.wrap.hvacb-admin .hvbr-sub-line{color:var(--ui-muted);font-size:14px;line-height:1.55;margin:4px 0 20px;max-width:780px}
+.wrap.hvacb-admin .description,
+.wrap.hvacb-admin p.description,
+.wrap.hvacb-admin .hvacb-help,
+.wrap.hvacb-admin .hvacb-muted,
+.wrap.hvacb-admin .hvm-muted,
+.wrap.hvacb-admin .hvmp-muted,
+.wrap.hvacb-admin .hvmp-subtle{color:var(--ui-muted);font-size:13px;line-height:1.55;font-style:normal}
+.wrap.hvacb-admin a{color:var(--ui-link);text-decoration-thickness:1px;text-underline-offset:3px}
+.wrap.hvacb-admin a:hover{color:var(--ui-ink)}
+.wrap.hvacb-admin a:focus-visible,
+.wrap.hvacb-admin button:focus-visible,
+.wrap.hvacb-admin summary:focus-visible{outline:2px solid var(--ui-link);outline-offset:2px;box-shadow:none}
+.wrap.hvacb-admin hr{border:0;border-top:1px solid var(--ui-line);margin:20px 0}
+.wrap.hvacb-admin code{background:var(--ui-soft);border:1px solid var(--ui-line);border-radius:6px;padding:1px 6px;font-size:12px;color:var(--ui-ink-2)}
+
+/* small uppercase labels become quiet sentence-case captions everywhere */
+.wrap.hvacb-admin .hvacb-card>h2,
+.wrap.hvacb-admin .hvacb-section-kicker,
+.wrap.hvacb-admin .hmes-eyebrow,
+.wrap.hvacb-admin .hvmp-eyebrow,
+.wrap.hvacb-admin .hvacb-audience-kicker,
+.wrap.hvacb-admin .hvacb-audience-step,
+.wrap.hvacb-admin .hvacb-studio-eyebrow{font-size:12px;line-height:1.4;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ui-faint);margin:0 0 6px}
+.wrap.hvacb-admin .hvacb-card h2{font-size:15px;line-height:1.4;font-weight:650;letter-spacing:-.005em;text-transform:none;color:var(--ui-ink);margin:0 0 12px}
+.wrap.hvacb-admin .hvacb-card h2:not(:first-child){margin-top:26px;padding-top:22px;border-top:1px solid var(--ui-line)}
+.wrap.hvacb-admin .hvui-row>h2{margin:0}
+
+/* ------------------------------------------------------------------ tabs: one look for every tab strip */
+.wrap.hvacb-admin .nav-tab-wrapper,
+.wrap.hvacb-admin .hvacb-views,
+.wrap.hvacb-admin .hvm-tabs,
+.wrap.hvacb-admin .hvacb-rep-tabs,
+.wrap.hvacb-admin .hvacb-my-rewards-views,
+.wrap.hvacb-admin .hvacb-workspace-nav,
+.wrap.hvacb-admin .hvacb-bl-tabs{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 22px;margin:14px 0 22px!important;padding:0;border:0;border-bottom:1px solid var(--ui-line);background:none;list-style:none}
+.wrap.hvacb-admin .nav-tab-wrapper .nav-tab,
+.wrap.hvacb-admin .hvacb-views a,
+.wrap.hvacb-admin .hvacb-views button,
+.wrap.hvacb-admin .hvm-tabs .hvm-tab,
+.wrap.hvacb-admin .hvacb-rep-tabs a,
+.wrap.hvacb-admin .hvacb-my-rewards-views a,
+.wrap.hvacb-admin .hvacb-workspace-nav a,
+.wrap.hvacb-admin a.hvacb-bl-tab,
+.wrap.hvacb-admin .hvacb-bl-more>summary{display:inline-flex;align-items:center;gap:8px;float:none;min-height:0;margin:0 0 -1px;padding:10px 2px 11px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none!important;box-shadow:none;color:var(--ui-muted)!important;font-size:14px;line-height:1.4;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
+.wrap.hvacb-admin .nav-tab-wrapper .nav-tab:hover,
+.wrap.hvacb-admin .hvacb-views a:hover,
+.wrap.hvacb-admin .hvacb-views button:hover,
+.wrap.hvacb-admin .hvm-tabs .hvm-tab:hover,
+.wrap.hvacb-admin .hvacb-rep-tabs a:hover,
+.wrap.hvacb-admin .hvacb-my-rewards-views a:hover,
+.wrap.hvacb-admin .hvacb-workspace-nav a:hover,
+.wrap.hvacb-admin a.hvacb-bl-tab:hover,
+.wrap.hvacb-admin .hvacb-bl-more>summary:hover{color:var(--ui-ink)!important;border-bottom-color:var(--ui-line-strong)}
+.wrap.hvacb-admin .nav-tab-wrapper .nav-tab-active,
+.wrap.hvacb-admin .hvacb-views a.is-active,
+.wrap.hvacb-admin .hvacb-views button[aria-pressed=true],
+.wrap.hvacb-admin .hvm-tabs .hvm-tab.is-on,
+.wrap.hvacb-admin .hvacb-rep-tabs a.is-active,
+.wrap.hvacb-admin .hvacb-my-rewards-views a.is-current,
+.wrap.hvacb-admin .hvacb-workspace-nav a.is-current,
+.wrap.hvacb-admin .hvacb-workspace-nav a.is-active,
+.wrap.hvacb-admin a.hvacb-bl-tab.is-active,
+.wrap.hvacb-admin .hvacb-bl-more.is-active>summary{color:var(--ui-ink)!important;border-bottom-color:var(--ui-ink)!important;font-weight:600}
+.wrap.hvacb-admin .hvacb-views .count,
+.wrap.hvacb-admin .hvacb-bl-tab .count,
+.wrap.hvacb-admin .hvacb-bl-menu .count{display:inline-block;min-width:20px;padding:1px 7px;border-radius:999px;background:#EEF1F5!important;color:var(--ui-ink-2)!important;font-size:11.5px;font-weight:600;line-height:1.5;opacity:1;text-align:center}
+.wrap.hvacb-admin .hvacb-views .is-alert .count,
+.wrap.hvacb-admin .hvacb-bl-tab.is-alert .count{background:var(--ui-warn-bg)!important;color:var(--ui-warn)!important}
+/* the booking-rules strip keeps its sticky bar but takes the same tab look */
+.wrap.hvacb-admin.hvbr .hvbr-tabs{background:rgba(245,246,248,.94);border-bottom:1px solid var(--ui-line);padding:6px 0 0;margin-bottom:18px;align-items:flex-end}
+.wrap.hvacb-admin.hvbr .hvbr-tablist{gap:2px 22px;margin-bottom:-1px}
+.wrap.hvacb-admin.hvbr .hvbr-tab{padding:10px 2px 11px;border-radius:0;border-bottom:2px solid transparent;background:none;box-shadow:none;color:var(--ui-muted);font-size:14px;font-weight:500}
+.wrap.hvacb-admin.hvbr .hvbr-tab:hover{background:none;color:var(--ui-ink);border-bottom-color:var(--ui-line-strong)}
+.wrap.hvacb-admin.hvbr .hvbr-tab.is-active{background:none;box-shadow:none;color:var(--ui-ink);border-bottom-color:var(--ui-ink);font-weight:600}
+.wrap.hvacb-admin.hvbr .hvbr-tools{padding-bottom:8px}
+
+/* second-level choices: one segmented control */
+.wrap.hvacb-admin .hmes-filters,
+.wrap.hvacb-admin .hvbr-seg,
+.wrap.hvacb-admin .hvacb-rewards-filters,
+.wrap.hvacb-admin .hvacb-builder-tabs,
+.wrap.hvacb-admin .subsubsub{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;margin:0 0 16px;border:1px solid var(--ui-line);border-radius:10px;background:#EEF1F5;float:none;width:auto;list-style:none}
+.wrap.hvacb-admin .subsubsub li{margin:0;color:transparent;font-size:0}
+.wrap.hvacb-admin .hmes-filters .hmes-filter,
+.wrap.hvacb-admin .hvbr-seg button,
+.wrap.hvacb-admin .hvacb-rewards-filters a,
+.wrap.hvacb-admin .hvacb-builder-tabs a,
+.wrap.hvacb-admin .subsubsub a{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-height:0;padding:6px 12px;border:0;border-radius:7px;background:none;box-shadow:none;color:var(--ui-muted);font-size:13px;line-height:1.4;font-weight:500;text-decoration:none;cursor:pointer}
+.wrap.hvacb-admin .hmes-filters .hmes-filter.is-active,
+.wrap.hvacb-admin .hvbr-seg button.is-on,
+.wrap.hvacb-admin .hvacb-rewards-filters a.is-current,
+.wrap.hvacb-admin .hvacb-builder-tabs a.is-current,
+.wrap.hvacb-admin .subsubsub a.current{background:#fff;color:var(--ui-ink);font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.wrap.hvacb-admin .hvbr-seg{display:flex}
+.wrap.hvacb-admin .hvbr-seg button{flex:1}
+.wrap.hvacb-admin .hvacb-seg,
+.wrap.hvacb-admin.hvacb-cat .hvacb-seg{border:1px solid var(--ui-line-strong);border-radius:8px;overflow:hidden;background:#fff}
+.wrap.hvacb-admin.hvacb-cat .hvacb-seg label+label span{border-left:1px solid var(--ui-line-strong)}
+.wrap.hvacb-admin.hvacb-cat .hvacb-seg span{font-weight:500;color:var(--ui-ink-2)}
+.wrap.hvacb-admin.hvacb-cat .hvacb-seg input:checked+span{background:var(--ui-ink);color:#fff}
+
+/* ------------------------------------------------------------------ surfaces: one card */
+.wrap.hvacb-admin .hvacb-card,
+.wrap.hvacb-admin .card,
+.wrap.hvacb-admin .hvbr-card,
+.wrap.hvacb-admin .hvbr-panel,
+.wrap.hvacb-admin .hvbr-presets,
+.wrap.hvacb-admin .hvm-card,
+.wrap.hvacb-admin .hmes-panel,
+.wrap.hvacb-admin .hmes-stat,
+.wrap.hvacb-admin .hmes-group,
+.wrap.hvacb-admin .hmes-conclusion,
+.wrap.hvacb-admin .hvmp-hero,
+.wrap.hvacb-admin .hvmp-card,
+.wrap.hvacb-admin .hvmp-stat,
+.wrap.hvacb-admin .hvmp-actions,
+.wrap.hvacb-admin .hvmp-system-summary,
+.wrap.hvacb-admin .hvacb-audience-hero,
+.wrap.hvacb-admin .hvacb-audience-panel,
+.wrap.hvacb-admin .hvacb-audience-stat,
+.wrap.hvacb-admin .hvacb-audience-sidecard,
+.wrap.hvacb-admin .hvacb-audience-mini,
+.wrap.hvacb-admin .hvacb-growth-card,
+.wrap.hvacb-admin .hvacb-loyalty-summary-card,
+.wrap.hvacb-admin .hvacb-loyalty-overview,
+.wrap.hvacb-admin .hvacb-loyalty-config,
+.wrap.hvacb-admin .hvacb-loyalty-advanced,
+.wrap.hvacb-admin .hvacb-preset-library,
+.wrap.hvacb-admin .hvacb-secondary-panel,
+.wrap.hvacb-admin .hvacb-notes-card,
+.wrap.hvacb-admin .hvacb-empty-card,
+.wrap.hvacb-admin .hvacb-rail-card,
+.wrap.hvacb-admin .hvacb-panel,
+.wrap.hvacb-admin .hvacb-rep-stat,
+.wrap.hvacb-admin .hvacb-rep-question-card,
+.wrap.hvacb-admin .hvacb-studio-hero,
+.wrap.hvacb-admin .hvac-studio-panel,
+.wrap.hvacb-admin .hvacb-bl-card,
+.wrap.hvacb-admin .hvacb-inbox-row,
+.wrap.hvacb-admin .hvacb-journey-section{background:var(--ui-surface);background-image:none;border:1px solid var(--ui-line);border-radius:var(--ui-radius);box-shadow:var(--ui-shadow);color:var(--ui-ink-2)}
+.wrap.hvacb-admin .hvacb-card,
+.wrap.hvacb-admin .card{max-width:none;padding:20px 22px;margin:0 0 16px}
+.wrap.hvacb-admin .hvacb-cards{gap:14px!important;margin-bottom:20px!important}
+
+/* page intros that used to be coloured "hero" banners are now plain headers on a card */
+.wrap.hvacb-admin .hmes-hero,
+.wrap.hvacb-admin .hvmp-hero,
+.wrap.hvacb-admin .hvacb-audience-hero,
+.wrap.hvacb-admin .hvacb-studio-hero{background:var(--ui-surface)!important;background-image:none!important;border:1px solid var(--ui-line)!important;border-radius:var(--ui-radius)!important;box-shadow:var(--ui-shadow)!important;color:var(--ui-ink-2)!important;padding:22px 24px!important;margin:0 0 16px!important}
+.wrap.hvacb-admin .hmes-hero h2,
+.wrap.hvacb-admin .hvmp-hero h2,
+.wrap.hvacb-admin .hvacb-audience-hero h2,
+.wrap.hvacb-admin .hvacb-studio-hero h2{font-size:19px!important;line-height:1.3!important;font-weight:650!important;letter-spacing:-.01em!important;color:var(--ui-ink)!important;margin:0 0 6px!important}
+.wrap.hvacb-admin .hmes-hero p,
+.wrap.hvacb-admin .hvmp-hero p,
+.wrap.hvacb-admin .hvacb-audience-hero p,
+.wrap.hvacb-admin .hvacb-studio-hero p{color:var(--ui-muted)!important;font-size:14px!important;line-height:1.6!important;max-width:720px;margin:0!important}
+.wrap.hvacb-admin .hmes-hero .hmes-eyebrow{color:var(--ui-faint)!important}
+.wrap.hvacb-admin .hmes-hero .hmes-status,
+.wrap.hvacb-admin .hmes-hero .hmes-status-fixed{background:var(--ui-soft)!important;border:1px solid var(--ui-line)!important;color:var(--ui-ink-2)!important}
+.wrap.hvacb-admin .hmes-hero-actions{margin-top:16px}
+.wrap.hvacb-admin .hvmp-hero-mark,
+.wrap.hvacb-admin .hvmp-hero-icon,
+.wrap.hvacb-admin .hvacb-audience-hero-icon,
+.wrap.hvacb-admin .hmes-stage{display:none!important}
+
+/* summary numbers */
+.wrap.hvacb-admin .hmes-stat strong,
+.wrap.hvacb-admin .hvmp-stat strong,
+.wrap.hvacb-admin .hvacb-audience-stat strong,
+.wrap.hvacb-admin .hvacb-rep-stat strong{font-size:24px!important;line-height:1.2!important;font-weight:650!important;letter-spacing:-.02em;color:var(--ui-ink)!important}
+.wrap.hvacb-admin .hmes-stat span,
+.wrap.hvacb-admin .hvmp-stat span,
+.wrap.hvacb-admin .hvacb-audience-stat span,
+.wrap.hvacb-admin .hvacb-rep-stat span{color:var(--ui-muted)!important;font-size:13px!important}
+
+/* ------------------------------------------------------------------ buttons */
+.wrap.hvacb-admin .button,
+.wrap.hvacb-admin .button-secondary,
+.wrap.hvacb-admin a.button,
+.wrap.hvacb-admin button.button,
+.wrap.hvacb-admin input[type=submit].button,
+.wrap.hvacb-admin .hvacb-bl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;height:auto;padding:7px 14px;border:1px solid var(--ui-line-strong);border-radius:var(--ui-radius-sm);background:#fff;background-image:none;box-shadow:var(--ui-shadow);color:var(--ui-ink)!important;font-family:inherit;font-size:13.5px;line-height:1.35;font-weight:500;text-decoration:none;text-shadow:none;vertical-align:middle;cursor:pointer;transition:background .12s,border-color .12s}
+.wrap.hvacb-admin .button:hover,
+.wrap.hvacb-admin a.button:hover,
+.wrap.hvacb-admin .hvacb-bl-btn:hover{background:var(--ui-soft);border-color:#94A3B8;color:var(--ui-ink)!important}
+.wrap.hvacb-admin .button:focus,
+.wrap.hvacb-admin .button:focus-visible{outline:0;border-color:var(--ui-link);box-shadow:0 0 0 3px var(--ui-focus)}
+.wrap.hvacb-admin .button-primary,
+.wrap.hvacb-admin a.button-primary,
+.wrap.hvacb-admin button.button-primary,
+.wrap.hvacb-admin input[type=submit].button-primary,
+.wrap.hvacb-admin .hvacb-bl-btn--primary{background:var(--ui-ink)!important;border-color:var(--ui-ink)!important;color:#fff!important;box-shadow:none}
+.wrap.hvacb-admin .button-primary:hover,
+.wrap.hvacb-admin a.button-primary:hover,
+.wrap.hvacb-admin .hvacb-bl-btn--primary:hover{background:#1E293B!important;border-color:#1E293B!important;color:#fff!important}
+.wrap.hvacb-admin .button.button-small{min-height:30px;padding:4px 10px;font-size:12.5px}
+.wrap.hvacb-admin .button.button-large,
+.wrap.hvacb-admin .button.button-hero{min-height:40px;padding:9px 18px;font-size:14px}
+.wrap.hvacb-admin .button[disabled],
+.wrap.hvacb-admin .button:disabled,
+.wrap.hvacb-admin .button.disabled{background:#F1F5F9!important;border-color:var(--ui-line)!important;color:var(--ui-faint)!important;box-shadow:none;cursor:not-allowed}
+.wrap.hvacb-admin .button.hvacb-danger,
+.wrap.hvacb-admin .button.button-link-delete,
+.wrap.hvacb-admin .button-link-delete{color:var(--ui-bad)!important;border-color:var(--ui-bad-line)}
+.wrap.hvacb-admin .button.hvacb-danger:hover{background:var(--ui-bad-bg)}
+.wrap.hvacb-admin .button-link,
+.wrap.hvacb-admin .hvacb-link-btn,
+.wrap.hvacb-admin .hmes-textlink{background:none;border:0;box-shadow:none;padding:0;min-height:0;color:var(--ui-link)!important;font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wrap.hvacb-admin .hvacb-actions,
+.wrap.hvacb-admin .hmes-hero-actions,
+.wrap.hvacb-admin .hvacb-head-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* ------------------------------------------------------------------ fields */
+.wrap.hvacb-admin input[type=text],
+.wrap.hvacb-admin input[type=email],
+.wrap.hvacb-admin input[type=url],
+.wrap.hvacb-admin input[type=tel],
+.wrap.hvacb-admin input[type=number],
+.wrap.hvacb-admin input[type=search],
+.wrap.hvacb-admin input[type=password],
+.wrap.hvacb-admin input[type=date],
+.wrap.hvacb-admin input[type=time],
+.wrap.hvacb-admin input[type=datetime-local],
+.wrap.hvacb-admin select,
+.wrap.hvacb-admin textarea{min-height:36px;padding:6px 11px;border:1px solid var(--ui-line-strong);border-radius:var(--ui-radius-sm);background-color:#fff;box-shadow:none;color:var(--ui-ink);font-family:inherit;font-size:14px;line-height:1.4}
+.wrap.hvacb-admin select{padding-right:30px}
+.wrap.hvacb-admin textarea{padding:9px 11px;line-height:1.5}
+.wrap.hvacb-admin input::placeholder,
+.wrap.hvacb-admin textarea::placeholder{color:var(--ui-faint)}
+.wrap.hvacb-admin input[type=text]:focus,
+.wrap.hvacb-admin input[type=email]:focus,
+.wrap.hvacb-admin input[type=url]:focus,
+.wrap.hvacb-admin input[type=tel]:focus,
+.wrap.hvacb-admin input[type=number]:focus,
+.wrap.hvacb-admin input[type=search]:focus,
+.wrap.hvacb-admin input[type=password]:focus,
+.wrap.hvacb-admin input[type=date]:focus,
+.wrap.hvacb-admin input[type=time]:focus,
+.wrap.hvacb-admin select:focus,
+.wrap.hvacb-admin textarea:focus{border-color:var(--ui-link);box-shadow:0 0 0 3px var(--ui-focus);outline:0}
+.wrap.hvacb-admin input[type=checkbox],
+.wrap.hvacb-admin input[type=radio]{border:1px solid #94A3B8;box-shadow:none;accent-color:var(--ui-ink)}
+.wrap.hvacb-admin input[type=checkbox]:checked,
+.wrap.hvacb-admin input[type=radio]:checked{border-color:var(--ui-ink)}
+.wrap.hvacb-admin input[type=checkbox]:checked:before{filter:brightness(0)}
+.wrap.hvacb-admin input[type=radio]:checked:before{background-color:var(--ui-ink)}
+.wrap.hvacb-admin input[type=checkbox]:focus,
+.wrap.hvacb-admin input[type=radio]:focus{border-color:var(--ui-link);box-shadow:0 0 0 3px var(--ui-focus)}
+.wrap.hvacb-admin label{color:var(--ui-ink-2)}
+.wrap.hvacb-admin .form-table{margin:0;border-collapse:collapse}
+.wrap.hvacb-admin .form-table th{width:240px;padding:16px 24px 16px 0;color:var(--ui-ink);font-size:14px;font-weight:600;line-height:1.45;vertical-align:top}
+.wrap.hvacb-admin .form-table td{padding:14px 0;vertical-align:top}
+.wrap.hvacb-admin .form-table tr+tr th,
+.wrap.hvacb-admin .form-table tr+tr td{border-top:1px solid var(--ui-line)}
+.wrap.hvacb-admin fieldset{border:0;padding:0;margin:0 0 14px}
+.wrap.hvacb-admin legend{font-weight:600;color:var(--ui-ink);margin-bottom:6px;padding:0}
+.wrap.hvacb-admin details>summary{cursor:pointer;color:var(--ui-ink);font-weight:600}
+
+/* ------------------------------------------------------------------ tables */
+.wrap.hvacb-admin table.widefat,
+.wrap.hvacb-admin table.wp-list-table,
+.wrap.hvacb-admin table.hvm-table,
+.wrap.hvacb-admin table.hvacb-cat-table,
+.wrap.hvacb-admin .hvacb-table-wrap table{width:100%;border:1px solid var(--ui-line);border-radius:var(--ui-radius);border-collapse:separate;border-spacing:0;background:#fff;box-shadow:var(--ui-shadow);overflow:hidden}
+.wrap.hvacb-admin table.widefat thead th,
+.wrap.hvacb-admin table.widefat thead td,
+.wrap.hvacb-admin table.widefat tfoot th,
+.wrap.hvacb-admin table.widefat tfoot td,
+.wrap.hvacb-admin table.hvm-table thead th,
+.wrap.hvacb-admin table.hvacb-cat-table thead th{padding:11px 14px;border:0;border-bottom:1px solid var(--ui-line);background:var(--ui-soft);color:var(--ui-muted);font-size:12px;line-height:1.4;font-weight:600;letter-spacing:.02em;text-align:left}
+.wrap.hvacb-admin table.widefat thead th a,
+.wrap.hvacb-admin table.widefat thead th a span{color:var(--ui-muted);padding-left:0}
+.wrap.hvacb-admin table.widefat tfoot{display:none}
+.wrap.hvacb-admin table.widefat td,
+.wrap.hvacb-admin table.widefat tbody th,
+.wrap.hvacb-admin table.hvm-table td,
+.wrap.hvacb-admin table.hvacb-cat-table td{padding:13px 14px;border:0;border-bottom:1px solid #EEF1F5;background:#fff;color:var(--ui-ink-2);font-size:13.5px;line-height:1.5;vertical-align:top}
+.wrap.hvacb-admin table.widefat tbody tr:last-child td,
+.wrap.hvacb-admin table.widefat tbody tr:last-child th,
+.wrap.hvacb-admin table.hvm-table tbody tr:last-child td{border-bottom:0}
+.wrap.hvacb-admin table.widefat.striped>tbody>:nth-child(odd){background:#fff}
+.wrap.hvacb-admin table.widefat tbody tr:hover td,
+.wrap.hvacb-admin table.widefat tbody tr:hover th{background:#FAFBFC}
+.wrap.hvacb-admin .hvacb-cell-main,
+.wrap.hvacb-admin table.widefat .row-title,
+.wrap.hvacb-admin table.widefat td strong{color:var(--ui-ink);font-weight:600}
+.wrap.hvacb-admin .hvacb-cell-sub{color:var(--ui-muted);font-size:12.5px}
+.wrap.hvacb-admin .hvacb-money{font-variant-numeric:tabular-nums}
+.wrap.hvacb-admin .row-actions{color:var(--ui-faint);font-size:12.5px}
+.wrap.hvacb-admin .tablenav{height:auto;margin:10px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wrap.hvacb-admin .tablenav .tablenav-pages{margin:0;color:var(--ui-muted)}
+.wrap.hvacb-admin .tablenav .tablenav-pages .button{min-height:30px;padding:3px 9px}
+.wrap.hvacb-admin table.hvacb-lines th{color:var(--ui-muted);font-size:12px;font-weight:600;letter-spacing:.02em}
+.wrap.hvacb-admin table.hvacb-lines th,
+.wrap.hvacb-admin table.hvacb-lines td{padding:10px 0;border-bottom:1px solid #EEF1F5}
+.wrap.hvacb-admin .hvacb-dl dt{color:var(--ui-muted)}
+.wrap.hvacb-admin .hvacb-dl dd{color:var(--ui-ink)}
+
+/* ------------------------------------------------------------------ status: badges, pills, chips */
+.wrap.hvacb-admin .hvacb-badge,
+.wrap.hvacb-admin .hvacb-pill,
+.wrap.hvacb-admin .hvm-pill,
+.wrap.hvacb-admin .hvmp-pill,
+.wrap.hvacb-admin .hvbr-pill,
+.wrap.hvacb-admin .hvbr-tag,
+.wrap.hvacb-admin .hvbr-fact,
+.wrap.hvacb-admin .hmes-status,
+.wrap.hvacb-admin .hvacb-status,
+.wrap.hvacb-admin .hvacb-tag,
+.wrap.hvacb-admin .hvacb-journey-pill,
+.wrap.hvacb-admin .hvacb-growth-status,
+.wrap.hvacb-admin .hvacb-audience-managed,
+.wrap.hvacb-admin .hvacb-rep-preview-badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border:1px solid var(--ui-line);border-radius:999px;background:#F1F5F9;color:#475569;font-size:12px;line-height:1.6;font-weight:500;letter-spacing:0;text-transform:none;white-space:nowrap;box-shadow:none}
+.wrap.hvacb-admin .hvacb-badge--success,
+.wrap.hvacb-admin .hvacb-pill-good,
+.wrap.hvacb-admin .hvm-pill-good,
+.wrap.hvacb-admin .hvmp-pill.active,
+.wrap.hvacb-admin .hmes-status-on,
+.wrap.hvacb-admin .hvacb-status.is-enabled,
+.wrap.hvacb-admin .hvacb-growth-status.is-enabled{background:var(--ui-good-bg);border-color:var(--ui-good-line);color:var(--ui-good)}
+.wrap.hvacb-admin .hvacb-badge--warning,
+.wrap.hvacb-admin .hvacb-pill-warn,
+.wrap.hvacb-admin .hvm-pill-warn,
+.wrap.hvacb-admin .hvmp-pill.requested,
+.wrap.hvacb-admin .hvmp-pill.pause_required,
+.wrap.hvacb-admin .hmes-status-pending{background:var(--ui-warn-bg);border-color:var(--ui-warn-line);color:var(--ui-warn)}
+.wrap.hvacb-admin .hvacb-badge--danger,
+.wrap.hvacb-admin .hvacb-pill-bad{background:var(--ui-bad-bg);border-color:var(--ui-bad-line);color:var(--ui-bad)}
+.wrap.hvacb-admin .hvacb-badge--info,
+.wrap.hvacb-admin .hvmp-pill.ready{background:var(--ui-info-bg);border-color:var(--ui-info-line);color:var(--ui-info)}
+.wrap.hvacb-admin .hvacb-chip,
+.wrap.hvacb-admin .hvacb-tchip,
+.wrap.hvacb-admin .hvbr-chip,
+.wrap.hvacb-admin .hvacb-bl-chip{border:1px solid var(--ui-line);border-radius:999px;background:#fff;color:var(--ui-ink-2);font-size:12.5px;font-weight:500}
+
+/* ------------------------------------------------------------------ messages */
+.wrap.hvacb-admin .notice,
+.wrap.hvacb-admin div.updated,
+.wrap.hvacb-admin div.error,
+.wrap.hvacb-admin .hvacb-callout,
+.wrap.hvacb-admin .hvbr-note,
+.wrap.hvacb-admin .hvm-note,
+.wrap.hvacb-admin .hvacb-note,
+.wrap.hvacb-admin .hvacb-rep-callout{position:relative;margin:0 0 16px;padding:11px 14px 11px 16px;border:1px solid var(--ui-info-line);border-left-width:1px;border-radius:10px;background:var(--ui-info-bg);box-shadow:none;color:var(--ui-ink-2)}
+.wrap.hvacb-admin .notice p,
+.wrap.hvacb-admin .hvacb-callout p{margin:2px 0;font-size:13.5px;color:inherit}
+.wrap.hvacb-admin .notice-success,
+.wrap.hvacb-admin div.updated{border-color:var(--ui-good-line);background:var(--ui-good-bg)}
+.wrap.hvacb-admin .notice-warning,
+.wrap.hvacb-admin .hvacb-callout,
+.wrap.hvacb-admin .hvbr-note.is-warn,
+.wrap.hvacb-admin .hvm-note.is-warn{border-color:var(--ui-warn-line);background:var(--ui-warn-bg)}
+.wrap.hvacb-admin .notice-error,
+.wrap.hvacb-admin div.error{border-color:var(--ui-bad-line);background:var(--ui-bad-bg)}
+.wrap.hvacb-admin .notice.inline{display:block}
+.wrap.hvacb-admin .notice-dismiss{top:6px;right:6px}
+.wrap.hvacb-admin .hvacb-empty,
+.wrap.hvacb-admin .hvbr-empty,
+.wrap.hvacb-admin .hmes-empty,
+.wrap.hvacb-admin .hvacb-inbox-empty{padding:44px 20px;text-align:center;color:var(--ui-muted);font-size:14px}
+
+/* ------------------------------------------------------------------ sticky save bars */
+.wrap.hvacb-admin .hvbr-savebar,
+.wrap.hvacb-admin .hvacb-savebar,
+.wrap.hvacb-admin .hvacb-stickybar{background:rgba(255,255,255,.96);border-top:1px solid var(--ui-line);box-shadow:0 -4px 16px rgba(15,23,42,.05);backdrop-filter:blur(6px)}
+
+/* ------------------------------------------------------------------ screen-specific corrections */
+/* dashboard tiles: neutral tiles, the number carries the meaning */
+.wrap.hvacb-admin .hvacb-cards>.hvacb-card{border-left:1px solid var(--ui-line)!important;padding:18px 20px;margin:0}
+.wrap.hvacb-admin .hvacb-cards>.hvacb-card a{text-decoration:none}
+/* booking rules: choice tiles and numbered sections */
+.wrap.hvacb-admin.hvbr .hvbr-tile .hvbr-tile-body{border:1px solid var(--ui-line);border-radius:10px;background:#fff}
+.wrap.hvacb-admin.hvbr .hvbr-tile input:checked+.hvbr-tile-body{border-color:var(--ui-ink);background:var(--ui-soft)}
+.wrap.hvacb-admin.hvbr .hvbr-num,
+.wrap.hvacb-admin.hvbr .hvbr-step .hvbr-num{background:#F1F5F9;color:var(--ui-ink-2)}
+.wrap.hvacb-admin.hvbr .hvbr-preset{border:1px solid var(--ui-line);border-radius:10px;background:var(--ui-soft)}
+.wrap.hvacb-admin.hvbr .hvbr-link,
+.wrap.hvacb-admin.hvbr a{color:var(--ui-link)}
+.wrap.hvacb-admin.hvbr .hvbr-tab{color:var(--ui-muted)}
+.wrap.hvacb-admin.hvbr .hvbr-tab.is-active{color:var(--ui-ink)}
+/* message catalogue: owners see names, not internal keys */
+.wrap.hvacb-admin .hmes-item code,
+.wrap.hvacb-admin .hmes-item-copy code{display:none}
+.wrap.hvacb-admin .hmes-item{border-bottom:1px solid #EEF1F5}
+.wrap.hvacb-admin .hmes-owner-initial,
+.wrap.hvacb-admin .hmes-monogram{background:#F1F5F9;border:1px solid var(--ui-line);color:var(--ui-ink-2)}
+/* marketing goals */
+.wrap.hvacb-admin .hvmp-card:has(input:checked){border-color:var(--ui-ink);box-shadow:0 0 0 1px var(--ui-ink)}
+.wrap.hvacb-admin .hvmp-card input{accent-color:var(--ui-ink)}
+.wrap.hvacb-admin .hvmp-icon,
+.wrap.hvacb-admin .hvmp-card .dashicons{color:var(--ui-ink-2)}
+/* generic section heading helper used by several screens */
+.wrap.hvacb-admin .hvacb-h2{font-size:17px;font-weight:650;color:var(--ui-ink);margin:24px 0 6px}
+.wrap.hvacb-admin .hvacb-crumbs{color:var(--ui-muted);font-size:13px;margin:0 0 10px}
+.wrap.hvacb-admin .hvacb-crumbs a{color:var(--ui-muted);text-decoration:none}
+.wrap.hvacb-admin .hvacb-crumbs a:hover{color:var(--ui-ink)}
+
+/* ------------------------------------------------------------------ building blocks for new screens */
+.hvui-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:0 0 20px}
+.wrap.hvacb-admin a.hvui-stat{display:block;text-decoration:none;transition:border-color .12s}
+.wrap.hvacb-admin a.hvui-stat:hover{border-color:var(--ui-line-strong)}
+.hvui-check{flex:0 0 18px;width:18px;height:18px;border:1.5px solid var(--ui-line-strong);border-radius:50%}
+.hvui-checklist li.is-done{color:var(--ui-muted)}
+.hvui-checklist li.is-done .hvui-check{border-color:var(--ui-good);background:var(--ui-good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 8.4l2.6 2.6L12 5.6'/%3E%3C/svg%3E") center/12px no-repeat}
+.hvui-progress{margin:12px 0 8px}
+.hvui-stack{display:grid;gap:16px}
+.hvui-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hvui-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hvui-split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+.hvui-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hvui-stat{background:#fff;border:1px solid var(--ui-line);border-radius:var(--ui-radius);box-shadow:var(--ui-shadow);padding:18px 20px}
+.hvui-stat__label{color:var(--ui-muted);font-size:13px}
+.hvui-stat__value{color:var(--ui-ink);font-size:26px;line-height:1.2;font-weight:650;letter-spacing:-.02em;margin:4px 0 2px}
+.hvui-stat__note{color:var(--ui-muted);font-size:13px}
+.hvui-stat.is-attention .hvui-stat__value{color:var(--ui-warn)}
+.hvui-stat.is-problem .hvui-stat__value{color:var(--ui-bad)}
+.hvui-checklist{list-style:none;margin:0;padding:0}
+.hvui-checklist li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EEF1F5;font-size:14px}
+.hvui-checklist li:first-child{border-top:0}
+.hvui-progress{height:6px;border-radius:999px;background:#EEF1F5;overflow:hidden}
+.hvui-progress>span{display:block;height:100%;border-radius:999px;background:var(--ui-ink)}
+@media (max-width:960px){
+	.hvui-grid-2,.hvui-grid-3,.hvui-split{grid-template-columns:1fr}
+	.wrap.hvacb-admin{margin:16px 12px 80px 2px}
+	.wrap.hvacb-admin .form-table th{width:auto;display:block;padding:14px 0 4px}
+	.wrap.hvacb-admin .form-table td{display:block;padding:0 0 14px}
+	.wrap.hvacb-admin .form-table tr+tr td{border-top:0}
+}
+
+/* ------------------------------------------------------------------ inbox, bookings list and preset library touch-ups */
+.wrap.hvacb-admin .hvacb-inbox-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--ui-line);margin:14px 0 20px}
+.wrap.hvacb-admin .hvacb-inbox-lanes{display:flex;flex-wrap:wrap;gap:2px 22px;margin:0 0 -1px;padding:0;border:0;background:none}
+.wrap.hvacb-admin .hvacb-inbox-lanes .hvacb-lane{display:inline-flex;align-items:center;gap:8px;padding:10px 2px 11px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;color:var(--ui-muted);font-size:14px;font-weight:500;text-decoration:none}
+.wrap.hvacb-admin .hvacb-inbox-lanes .hvacb-lane:hover{color:var(--ui-ink);border-bottom-color:var(--ui-line-strong)}
+.wrap.hvacb-admin .hvacb-inbox-lanes .hvacb-lane.is-on{background:none;color:var(--ui-ink);border-bottom-color:var(--ui-ink);font-weight:600}
+.wrap.hvacb-admin .hvacb-lane-count{display:inline-block;min-width:20px;padding:1px 7px;border-radius:999px;background:#EEF1F5;color:var(--ui-ink-2);font-size:11.5px;font-weight:600;line-height:1.5;text-align:center}
+.wrap.hvacb-admin .hvacb-inbox-bar-right{display:flex;align-items:center;gap:8px;padding-bottom:8px}
+.wrap.hvacb-admin .hvacb-inbox-filters{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--ui-line);border-radius:10px;background:#EEF1F5}
+.wrap.hvacb-admin .hvacb-inbox-filters a,
+.wrap.hvacb-admin .hvacb-inbox-filters button{padding:5px 11px;border:0;border-radius:7px;background:none;box-shadow:none;color:var(--ui-muted);font-size:13px;font-weight:500;text-decoration:none;min-height:0}
+.wrap.hvacb-admin .hvacb-inbox-filters .is-on,
+.wrap.hvacb-admin .hvacb-inbox-filters [aria-pressed=true],
+.wrap.hvacb-admin .hvacb-inbox-filters [aria-current]{background:#fff;color:var(--ui-ink);font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.wrap.hvacb-admin input.hvacb-bl-search{padding-left:36px;background-position:12px center;background-repeat:no-repeat}
+.wrap.hvacb-admin .hvacb-bl-card{padding:0;overflow:hidden}
+.wrap.hvacb-admin .hvacb-bl-tabs{margin:0!important;padding:0 18px}
+.wrap.hvacb-admin .hvacb-preset-choice-icon,
+.wrap.hvacb-admin .hvacb-loyalty-choice-icon{display:none}
+.wrap.hvacb-admin .hvacb-preset-choice{border:1px solid var(--ui-line);border-radius:10px;background:#fff;box-shadow:none}
+.wrap.hvacb-admin .hvacb-preset-choice.is-selected,
+.wrap.hvacb-admin .hvacb-preset-choice.is-current,
+.wrap.hvacb-admin .hvacb-preset-choice:has(input:checked){border-color:var(--ui-ink);background:var(--ui-soft);box-shadow:none}
+.wrap.hvacb-admin .hmes-library{margin-top:28px}
+.wrap.hvacb-admin .hvm-grid{gap:16px}

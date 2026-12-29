@@ -1,0 +1,71 @@
+/* Loyalty > Challenges. Uses the shared admin tokens (--hv-*) and card/badge styles from admin.css. */
+.hvacb-ch { max-width: 1180px; }
+.hvacb-ch *, .hvacb-ch *::before, .hvacb-ch *::after { box-sizing: border-box; }
+.hvacb-ch h2 { margin: 8px 0 4px; }
+.hvacb-ch-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin: 4px 0 18px; }
+.hvacb-ch-head .description { margin: 0; max-width: 640px; }
+.hvacb-ch-head__actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.hvacb-ch-inline { display: inline-flex; margin: 0; }
+.hvacb-ch-empty { text-align: center; padding: 36px 20px; max-width: 640px; }
+.hvacb-ch-empty h3 { margin: 0 0 8px; font-size: 16px; }
+.hvacb-ch-empty p { color: var(--hv-muted, #646970); margin: 0 0 14px; }
+.hvacb-ch-card__top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.hvacb-ch-card h3 { margin: 0 0 4px; font-size: 16px; }
+.hvacb-ch-card__meta { margin: 2px 0; color: var(--hv-muted, #646970); }
+.hvacb-ch-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+td.hvacb-ch-actions { margin-top: 0; }
+.hvacb-ch-rounds { margin-top: 14px; }
+.hvacb-ch-rounds > summary, .hvacb-ch-more > summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.hvacb-ch-back { margin: 8px 0 0; }
+
+.hvacb-ch-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.hvacb-ch-form .hvacb-card h3 { margin: 0 0 14px; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--hv-ink, #1d2327); }
+.hvacb-ch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 4px 16px; }
+.hvacb-ch-field { margin: 0 0 14px; display: flex; flex-direction: column; gap: 4px; }
+.hvacb-ch-field label { font-weight: 600; display: flex; flex-direction: column; gap: 4px; }
+.hvacb-ch-field > label { font-weight: 600; }
+.hvacb-ch-field label em { font-weight: 400; color: var(--hv-muted, #646970); font-style: normal; }
+.hvacb-ch-field input[type=text], .hvacb-ch-field input[type=number], .hvacb-ch-field input[type=date], .hvacb-ch-field select, .hvacb-ch-field textarea { width: 100%; max-width: 100%; min-height: 40px; }
+.hvacb-ch-field .description { margin: 0; }
+.hvacb-ch-money { display: flex; align-items: stretch; }
+.hvacb-ch-money > span { display: inline-flex; align-items: center; padding: 0 10px; background: var(--hv-soft, #f6f7f7); border: 1px solid var(--hv-line, #dcdcde); border-right: 0; border-radius: 4px 0 0 4px; color: var(--hv-muted, #646970); font-weight: 400; }
+.hvacb-ch-money > input { border-radius: 0 4px 4px 0 !important; }
+.hvacb-ch-modes { border: 0; margin: 4px 0 14px; padding: 0; display: grid; gap: 8px; }
+.hvacb-ch-modes legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.hvacb-ch-mode, .hvacb-ch-checks label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--hv-line, #dcdcde); border-radius: 8px; cursor: pointer; }
+.hvacb-ch-mode:has(input:checked) { border-color: var(--hv-accent, #2271b1); box-shadow: 0 0 0 1px var(--hv-accent, #2271b1); background: var(--hv-info-bg, #dff0fb); }
+.hvacb-ch-mode input, .hvacb-ch-checks input { margin-top: 3px; flex: none; }
+.hvacb-ch-mode > span, .hvacb-ch-checks label > span { display: flex; flex-direction: column; gap: 2px; }
+.hvacb-ch-mode .description, .hvacb-ch-checks .description { font-weight: 400; margin: 0; }
+.hvacb-ch-checks { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hvacb-ch-checks .is-locked { cursor: default; background: var(--hv-soft, #f6f7f7); }
+.hvacb-ch-prize { border: 1px solid var(--hv-line, #dcdcde); border-radius: 8px; padding: 12px 14px 0; margin: 0 0 12px; background: var(--hv-soft, #f6f7f7); }
+.hvacb-ch-prize h4 { margin: 0 0 10px; }
+.hvacb-ch-prize[hidden], .hvacb-ch [hidden] { display: none !important; }
+.hvacb-ch-more { margin-top: 6px; }
+.hvacb-ch-save { margin: 4px 0 24px; display: flex; gap: 14px; align-items: center; }
+.hvacb-ch-aside { position: sticky; top: 42px; }
+.hvacb-ch-aside h3 { margin: 0 0 10px; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--hv-ink, #1d2327); }
+.hvacb-ch-aside h4 { margin: 12px 0 6px; }
+.hvacb-ch-rounds-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.hvacb-ch-errs { list-style: disc; margin: 0 0 8px 20px; }
+.hvacb-ch .notice.inline { margin: 8px 0 14px; }
+@media (max-width: 960px) { .hvacb-ch-layout { grid-template-columns: 1fr; } .hvacb-ch-aside { position: static; } }
+@media (max-width: 600px) { .hvacb-ch-field input, .hvacb-ch-field select { font-size: 16px; } .hvacb-ch-actions .button { min-height: 44px; } }
+@media (prefers-color-scheme: dark) { body.hvacb-dark .hvacb-ch-mode:has(input:checked) { background: #12324a; } body.hvacb-dark .hvacb-ch-prize, body.hvacb-dark .hvacb-ch-checks .is-locked { background: #1d2327; } }
+
+/* Field labels with a "?" tip */
+.hvacb-ch-lbl { display: flex; align-items: center; gap: 4px; }
+.hvacb-ch-lbl label { font-weight: 600; }
+.hvacb-ch-field--narrow { max-width: 260px; }
+.hvacb-ch-tip { position: relative; display: inline-flex; }
+.hvacb-ch-tip__btn { all: unset; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; color: var(--hv-muted, #646970); cursor: help; }
+.hvacb-ch-tip__btn .dashicons { width: 18px; height: 18px; font-size: 18px; }
+.hvacb-ch-tip__btn:hover, .hvacb-ch-tip__btn:focus-visible, .hvacb-ch-tip.is-open .hvacb-ch-tip__btn { color: var(--hv-accent, #2271b1); }
+.hvacb-ch-tip__btn:focus-visible { outline: 2px solid var(--hv-accent, #2271b1); outline-offset: 1px; }
+.hvacb-ch-tip__bubble { display: none; position: absolute; z-index: 20; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); width: max-content; max-width: 260px; padding: 8px 10px; border-radius: 6px; background: #1d2327; color: #fff; font-size: 12px; font-weight: 400; line-height: 1.4; box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
+.hvacb-ch-tip:hover .hvacb-ch-tip__bubble, .hvacb-ch-tip:focus-within .hvacb-ch-tip__bubble, .hvacb-ch-tip.is-open .hvacb-ch-tip__bubble { display: block; }
+.hvacb-ch-prize h4 { font-size: 14px; }
+.hvacb-ch-more > summary em { font-weight: 400; color: var(--hv-muted, #646970); font-style: normal; margin-left: 4px; }
+.hvacb-ch-prize { position: relative; }
+.hvacb-ch-remove { position: absolute; top: 12px; right: 14px; color: var(--hv-danger, #a12a2a) !important; }

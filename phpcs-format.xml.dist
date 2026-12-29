@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<ruleset name="HVACB-format">
+	<description>
+		Cosmetic formatting only, kept out of the release gate on purpose. Run it
+		deliberately on the files you are already touching (composer format -- src/Booking),
+		never across the whole tree in one commit: at 3.12.0 that would have rewritten
+		roughly 33,000 lines and made every real change invisible in review.
+	</description>
+
+	<file>hvacb.php</file>
+	<file>uninstall.php</file>
+	<file>src</file>
+	<file>templates</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/assets/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="parallel" value="8"/>
+	<arg name="tab-width" value="4"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress-Core">
+		<!-- Same autoloader reason as the gate ruleset. -->
+		<exclude name="WordPress.Files.FileName"/>
+		<!-- Yoda conditions prevent assignment-in-comparison typos. This codebase uses
+		     strict comparison throughout, where that class of typo is already a fatal,
+		     so the readability cost is not bought with any safety. 453 occurrences. -->
+		<exclude name="WordPress.PHP.YodaConditions"/>
+	</rule>
+	<rule ref="WordPress-Docs"/>
+	<!-- Two statements on one line is a layout choice, not a defect, so it belongs here
+	     rather than in the release gate. 326 occurrences, all auto-fixable. -->
+	<rule ref="Generic.Formatting.DisallowMultipleStatements"/>
+</ruleset>

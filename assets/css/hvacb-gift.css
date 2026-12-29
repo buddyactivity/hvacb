@@ -1,0 +1,22 @@
+/* Give a Reward card on the customer ledger. Phone first; uses the shared admin tokens and badge styles. */
+.hvacb-gift { margin: 16px 0; padding: 12px 14px; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; max-width: 720px; }
+.hvacb-gift *, .hvacb-gift-recent * { box-sizing: border-box; }
+.hvacb-gift-box > summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; list-style: none; }
+.hvacb-gift-box > summary::-webkit-details-marker { display: none; }
+.hvacb-gift-form fieldset { border: 0; margin: 12px 0; padding: 0; }
+.hvacb-gift-form legend { font-weight: 600; margin-bottom: 6px; }
+.hvacb-gift-form label { display: inline-flex; align-items: center; gap: 6px; margin: 0 14px 6px 0; min-height: 36px; }
+.hvacb-gift-form input[type=text], .hvacb-gift-form input[type=number], .hvacb-gift-form select, .hvacb-gift-form textarea { min-height: 44px; font-size: 16px; max-width: 100%; }
+.hvacb-gift-fields p[hidden] { display: none; }
+.hvacb-gift-errs { margin: 4px 0 0 18px; list-style: disc; }
+.hvacb-gift-review table th { width: 38%; text-align: left; }
+.hvacb-gift-list { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; }
+.hvacb-gift-list li { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; background: #fff; border: 1px solid #dcdcde; border-radius: 8px; }
+.hvacb-gift-list small { color: #646970; word-break: break-word; }
+.hvacb-gift-actions form { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.hvacb-gift-settings { margin-top: 12px; }
+.hvacb-gift-settings summary { cursor: pointer; min-height: 36px; }
+.hvacb-gift-recent { max-width: 720px; margin-top: 18px; }
+@media (prefers-color-scheme: dark) {
+	body.hvacb-dark .hvacb-gift, body.hvacb-dark .hvacb-gift-list li { background: #1d2327; border-color: #3c434a; }
+}

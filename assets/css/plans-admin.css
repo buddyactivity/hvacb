@@ -1,0 +1,172 @@
+/*
+ * Service Plans screens (list and editor). Layout only: colours, controls, tabs, switch and cards come from
+ * admin-shell.css so every HVACB screen shares them.
+ */
+.hvacb-plans [hidden]{display:none!important}
+.hvacb-plans .hvacb-head-row h1{margin:0;padding:0;font-size:28px;line-height:1.2;font-weight:700}
+.hvacb-plans .hvacb-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+
+/* ---- List ---- */
+.hvacb-plans .hvacb-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.hvacb-plans .hvacb-toolbar form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.hvacb-plans .hvacb-toolbar .hvacb-count{color:#50575e;font-size:13px}
+.hvacb-plans .hvacb-table-wrap{background:#fff;border:1px solid var(--hv-line,#dcdcde);border-radius:12px;overflow-x:auto}
+.hvacb-plans .hvacb-table-wrap table{border:0;box-shadow:none;min-width:900px;margin:0}
+.hvacb-plans .hvacb-table-wrap thead th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#50575e;padding:12px 16px;white-space:nowrap}
+.hvacb-plans .hvacb-table-wrap td{padding:16px;vertical-align:top}
+.hvacb-plans .hvacb-table-wrap tbody tr:nth-child(even){background:#fafbfc}
+.hvacb-plans .hvacb-plan-name{font-size:15px;font-weight:700;text-decoration:none}
+.hvacb-plans .hvacb-row-actions{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:13px;color:#50575e;align-items:center}
+.hvacb-plans .hvacb-row-actions form{display:inline;margin:0}
+.hvacb-plans .hvacb-row-actions .hvacb-link-btn{background:none;border:0;padding:0;font:inherit;font-weight:500;cursor:pointer;color:var(--hv-accent-text,var(--hv-accent,#2271b1));text-decoration:none}
+.hvacb-plans .hvacb-row-actions .hvacb-link-btn:hover{text-decoration:underline}
+.hvacb-plans .hvacb-row-actions .is-danger{color:#a12a2a}
+.hvacb-plans .hvacb-status-cell{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.hvacb-plans .hvacb-status-cell form{margin:0;display:inline-flex}
+.hvacb-plans .hvacb-subline{display:block;color:#50575e;font-size:13px;margin-top:2px}
+.hvacb-plans .hvacb-table-foot{padding:12px 16px;font-size:13px;color:#50575e;background:#fafbfc;border-top:1px solid var(--hv-line,#dcdcde)}
+.hvacb-plans .hvacb-empty-card{text-align:center;padding:48px 24px}
+.hvacb-plans .hvacb-empty-card p{max-width:520px;margin:0 auto 16px;color:#50575e}
+.hvacb-plans .hvacb-empty-card .hvacb-head-actions{justify-content:center}
+.hvacb-plans .hvacb-notify-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.hvacb-plans .hvacb-notify-card h2{margin-bottom:6px}
+.hvacb-plans .hvacb-notify-card p{margin:0;max-width:760px}
+
+/* ---- Editor ---- */
+.hvacb-plans .hvacb-plan-layout{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin-top:24px}
+.hvacb-plans .hvacb-plan-main{flex:999 1 640px;min-width:0}
+.hvacb-plans .hvacb-plan-main form{margin:0}
+.hvacb-plans .hvacb-plan-rail{flex:1 1 280px;max-width:360px;min-width:260px;position:sticky;top:48px;align-self:flex-start}
+.hvacb-plans .hvacb-card--rows{padding:0;scroll-margin-top:48px;margin-bottom:24px}
+.hvacb-plans .hvacb-card--rows>h2{padding:20px 24px 0;margin:0}
+.hvacb-plans .hvacb-row{display:flex;flex-wrap:wrap;gap:8px 24px;padding:20px 24px;border-top:1px solid #e6e9ee}
+.hvacb-plans .hvacb-card--rows>h2+.hvacb-row{border-top:0}
+.hvacb-plans .hvacb-lab{flex:0 0 200px;font-weight:600;padding-top:9px;color:#1d2327}
+.hvacb-plans .hvacb-ctl{flex:1 1 320px;min-width:0}
+.hvacb-plans .hvacb-ctl .description,.hvacb-plans .hvacb-help{margin:6px 0 0;font-size:13px;color:#50575e}
+.hvacb-plans .hvacb-inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.hvacb-plans .hvacb-wide{width:100%;max-width:480px}
+.hvacb-plans .hvacb-callout{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:24px 0 0;border-radius:10px;border:1px solid #e6c36a;border-left-width:1px;background:#fff6e0;color:#4a3600;padding:12px 16px}
+.hvacb-plans .hvacb-callout p{margin:0;flex:1 1 320px}
+
+/* segmented choice */
+.hvacb-plans .hvacb-seg{display:inline-flex;border:1px solid #8a93a1;border-radius:8px;overflow:hidden;background:#fff}
+.hvacb-plans .hvacb-seg label{position:relative;margin:0}
+.hvacb-plans .hvacb-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.hvacb-plans .hvacb-seg span{display:flex;align-items:center;height:38px;padding:0 16px;font-weight:600;color:#1d2327}
+.hvacb-plans .hvacb-seg input:checked+span{background:var(--hv-nav,#1d2433);color:#fff}
+.hvacb-plans .hvacb-seg input:focus-visible+span{outline:2px solid #1f4fd8;outline-offset:-4px}
+
+/* toggle chips (categories) */
+.hvacb-plans .hvacb-chiplist{display:flex;flex-wrap:wrap;gap:8px}
+.hvacb-plans .hvacb-tchip{position:relative;margin:0}
+.hvacb-plans .hvacb-tchip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.hvacb-plans .hvacb-tchip span{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid #8a93a1;border-radius:999px;font-size:13px;font-weight:600;background:#fff;color:#1d2327}
+.hvacb-plans .hvacb-tchip input:checked+span{background:var(--hv-nav,#1d2433);border-color:var(--hv-nav,#1d2433);color:#fff}
+.hvacb-plans .hvacb-tchip input:focus-visible+span{outline:2px solid #1f4fd8;outline-offset:2px}
+
+/* searchable picker */
+.hvacb-plans .hvacb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;min-height:32px;align-items:center}
+.hvacb-plans .hvacb-chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 6px 0 12px;border-radius:999px;background:#fdebdd;color:#7a2a07;font-size:13px;font-weight:600}
+.hvacb-plans .hvacb-chip button{width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.09);color:#7a2a07;font-size:14px;line-height:1;padding:0;cursor:pointer}
+.hvacb-plans .hvacb-chips-empty{color:#50575e;font-size:13px}
+.hvacb-plans .hvacb-picker-list{margin-top:8px;max-width:480px;max-height:232px;overflow-y:auto;border:1px solid var(--hv-line,#dcdcde);border-radius:8px;background:#fff}
+.hvacb-plans .hvacb-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;margin:0;border-bottom:1px solid #eef0f3;cursor:pointer}
+.hvacb-plans .hvacb-opt:last-child{border-bottom:0}
+.hvacb-plans .hvacb-opt:hover{background:#f6f7f7}
+.hvacb-plans .hvacb-picker-none{margin:8px 0 0;color:#50575e}
+
+/* radio cards */
+.hvacb-plans .hvacb-cards{display:grid;gap:10px}
+.hvacb-plans .hvacb-radio-card{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid #8a93a1;border-radius:10px;background:#fff;cursor:pointer;margin:0}
+.hvacb-plans .hvacb-radio-card:has(input:checked){border:2px solid var(--hv-accent-text,#2271b1);padding:13px 15px;background:#fff7f0}
+.hvacb-plans .hvacb-radio-card input{margin-top:3px}
+.hvacb-plans .hvacb-radio-card strong{display:block}
+.hvacb-plans .hvacb-radio-card small{display:block;color:#50575e;font-size:13px;margin-top:2px}
+
+/* preview */
+.hvacb-plans .hvacb-preview{background:#fafbfc;border-top:1px solid #e6e9ee;border-radius:0 0 12px 12px}
+.hvacb-plans .hvacb-preview ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hvacb-plans .hvacb-preview li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--hv-line,#dcdcde);border-radius:10px;padding:12px 16px}
+.hvacb-plans .hvacb-preview .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--hv-nav,#1d2433);color:#fff;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.hvacb-plans .hvacb-preview strong{display:block}
+.hvacb-plans .hvacb-preview .sub{display:block;color:#50575e;font-size:13px}
+.hvacb-plans .hvacb-preview .hvacb-field-err{display:block}
+
+/* rail */
+.hvacb-plans .hvacb-rail-card{margin-bottom:16px;padding:0}
+.hvacb-plans .hvacb-rail-card>h2{padding:20px 24px 0;margin:0 0 12px}
+.hvacb-plans .hvacb-rail-body{padding:0 24px 20px;display:grid;gap:14px}
+.hvacb-plans .hvacb-rail-state{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
+.hvacb-plans .hvacb-rail-state .hvacb-inline{gap:10px}
+.hvacb-plans .hvacb-rail-body .button{width:100%;justify-content:center;text-align:center}
+.hvacb-plans .hvacb-dirty{font-size:13px;text-align:center;font-weight:600;color:#116329;min-height:20px}
+.hvacb-plans .hvacb-dirty.is-dirty{color:#8a4b00}
+.hvacb-plans dl.hvacb-summary{margin:0;display:grid;gap:12px;padding:0 24px 20px}
+.hvacb-plans dl.hvacb-summary dt{color:#50575e;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.hvacb-plans dl.hvacb-summary dd{margin:2px 0 0}
+.hvacb-plans .hvacb-jump{padding:0 24px 16px}
+.hvacb-plans .hvacb-jump a{display:block;padding:6px 0;text-decoration:none;color:#1d2327}
+.hvacb-plans .hvacb-jump a:hover{color:var(--hv-accent-text,#2271b1)}
+.hvacb-plans .hvacb-danger-card{border-color:#f0c4be}
+.hvacb-plans .hvacb-danger-card>h2{color:#a12a2a}
+.hvacb-plans .hvacb-danger-card form{margin:0}
+.hvacb-plans .hvacb-savebar{display:none}
+
+/* phones and narrow windows */
+@media (max-width:782px){
+	.hvacb-plans .hvacb-plan-rail{position:static;max-width:none;flex-basis:100%}
+	.hvacb-plans .hvacb-lab{flex-basis:100%;padding-top:0}
+	.hvacb-plans .hvacb-row{padding:16px}
+	.hvacb-plans .hvacb-card--rows>h2{padding:16px 16px 0}
+	.hvacb-plans .hvacb-savebar{display:block;position:sticky;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--hv-line,#dcdcde);padding:12px 16px;margin:0 -10px}
+	.hvacb-plans .hvacb-savebar .button{width:100%;justify-content:center}
+}
+
+/* ---- Customer plans and Visits due ---- */
+.hvacb-plans .hvacb-cell-end{text-align:right;white-space:nowrap}
+.hvacb-plans .hvacb-subline.is-warn{color:#B42318;font-weight:600}
+.hvacb-plans .hvacb-meter{display:block;width:96px;height:6px;margin-top:6px;border-radius:3px;background:#E6E9EE;overflow:hidden}
+.hvacb-plans .hvacb-meter i{display:block;height:100%;background:#067647}
+
+.hvacb-plans .hvacb-detail-row>td{background:#FAFBFC;padding:0;border-top:0}
+.hvacb-plans .hvacb-detail-row[hidden]{display:none}
+.hvacb-plans .hvacb-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;padding:20px 24px}
+.hvacb-plans .hvacb-panel h3{margin:0 0 8px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#5B6572}
+.hvacb-plans .hvacb-actions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hvacb-plans .hvacb-action{background:#fff;border:1px solid #D5D9E0;border-radius:10px;padding:14px}
+.hvacb-plans .hvacb-action form{display:grid;gap:8px}
+.hvacb-plans .hvacb-action .hvacb-help{margin:0}
+.hvacb-plans .hvacb-action.is-danger{border-color:#E5B4AE}
+.hvacb-plans .hvacb-action.is-danger .button{color:#B42318;border-color:#B42318}
+
+.hvacb-plans .hvacb-give{margin:0 0 16px;padding:0}
+.hvacb-plans .hvacb-give>summary{cursor:pointer;padding:14px 20px;font-weight:600}
+.hvacb-plans .hvacb-give form{padding:0 20px 20px}
+.hvacb-plans .hvacb-give-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+.hvacb-plans .hvacb-give-grid label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.hvacb-plans .hvacb-give-grid input,.hvacb-plans .hvacb-give-grid select{width:100%}
+.hvacb-plans .hvacb-give-wide{grid-column:span 3}
+
+.hvacb-plans .hvacb-group-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0 8px;font-size:15px}
+.hvacb-plans .hvacb-group-count{min-width:22px;padding:1px 8px;border-radius:999px;background:#EEF0F3;color:#454E5B;font-size:12px;font-weight:700;text-align:center}
+.hvacb-plans .hvacb-group-count.is-alert{background:#FDECEA;color:#B42318}
+.hvacb-plans .hvacb-group-help{font-size:13px;font-weight:400;color:#5B6572}
+
+@media (max-width:782px){
+	.hvacb-plans .hvacb-panel{grid-template-columns:1fr;gap:20px;padding:16px}
+	.hvacb-plans .hvacb-actions-grid{grid-template-columns:1fr}
+	.hvacb-plans .hvacb-give-grid{grid-template-columns:1fr}
+	.hvacb-plans .hvacb-give-wide{grid-column:auto}
+}
+
+/* ---- Limits and quiet times ---- */
+.hvacb-plans .hvacb-card-intro{margin:6px 0 0;padding:0 24px 16px;color:#50575e;font-size:13px}
+.hvacb-plans .hvacb-presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.hvacb-plans .hvacb-win{display:grid;gap:10px;padding:14px;margin:0 0 10px;border:1px solid var(--hv-line,#dcdcde);border-radius:10px;background:#fafbfc}
+.hvacb-plans .hvacb-win .hvacb-inline label{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.hvacb-plans .hvacb-win input[type=time]{min-width:110px}
+.hvacb-plans .hvacb-field-err{color:#B42318;font-weight:600}
+@media (max-width:782px){
+	.hvacb-plans .hvacb-card-intro{padding:0 16px 12px}
+}

@@ -1,0 +1,42 @@
+/* HVACB booking page: "Loyalty and plan" card. One column on a phone, three columns when there is room. */
+.hvacb-lc { margin: 16px 0; }
+.hvacb-lc *, .hvacb-lc *::before, .hvacb-lc *::after { box-sizing: border-box; }
+.hvacb-lc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 4px; }
+.hvacb-lc-head h2 { margin: 0; }
+.hvacb-lc-head a { min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; }
+.hvacb-lc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.hvacb-lc-col { background: #f6f7f7; border: 1px solid #e0e3e6; border-radius: 10px; padding: 12px 14px 6px; min-width: 0; }
+.hvacb-lc-col h3 { margin: 0 0 6px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #50575e; }
+.hvacb-lc-col ul { list-style: none; margin: 0; padding: 0; }
+.hvacb-lc-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 10px 0; border-top: 1px solid #e0e3e6; }
+.hvacb-lc-row:first-child { border-top: 0; }
+.hvacb-lc-what { min-width: 0; flex: 1 1 auto; }
+.hvacb-lc-what strong { display: block; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.hvacb-lc-what small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: #646970; overflow-wrap: anywhere; }
+.hvacb-lc-val { flex: 0 0 auto; max-width: 48%; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.hvacb-lc-val b { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.hvacb-lc-val.is-good b { color: #007017; }
+.hvacb-lc-val.is-spent b { color: #b32d2e; }
+.hvacb-lc-val.is-wait b { color: #8a5a00; }
+.hvacb-lc-chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; line-height: 1.5; font-weight: 600; background: #e7e9eb; color: #3c434a; }
+.hvacb-lc-chip.is-good { background: #e3f4e6; color: #006013; }
+.hvacb-lc-chip.is-wait { background: #fff3cd; color: #7a5200; }
+.hvacb-lc-chip.is-warn { background: #fde5e5; color: #9a1f1f; }
+.hvacb-lc-chip.is-spent { background: #fdecea; color: #9a1f1f; }
+.hvacb-lc-none { padding: 10px 0; border-top: 1px solid #e0e3e6; font-size: 13px; color: #646970; }
+.hvacb-lc-none:first-child { border-top: 0; }
+.hvacb-lc-foot { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed #c3c4c7; font-size: 13px; color: #3c434a; }
+
+/* Referral panel: only printed when this booking came from a referral. */
+.hvacb-lc-ref { margin-top: 14px; background: #f0f6fc; border: 1px solid #c5d9ed; border-radius: 10px; padding: 12px 14px 6px; min-width: 0; }
+.hvacb-lc-ref-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.hvacb-lc-ref-head h3 { margin: 0; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #50575e; }
+.hvacb-lc-ref-head .hvacb-lc-chip { white-space: normal; }
+.hvacb-lc-ref-lead { margin: 6px 0 2px; font-size: 13px; color: #3c434a; overflow-wrap: anywhere; }
+.hvacb-lc-ref ul { list-style: none; margin: 0; padding: 0; }
+.hvacb-lc-ref .hvacb-lc-row { border-top-color: #c5d9ed; }
+.hvacb-lc-ref .hvacb-lc-row:first-child { border-top: 0; }
+.hvacb-lc-ref .hvacb-lc-val .hvacb-lc-chip { white-space: normal; text-align: right; }
+@media (min-width: 783px) and (max-width: 1100px) { .hvacb-lc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1101px) { .hvacb-lc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 783px) { .hvacb-lc-ref ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; } .hvacb-lc-ref .hvacb-lc-row:nth-child(2) { border-top: 0; } }

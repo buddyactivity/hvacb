@@ -1,0 +1,65 @@
+name: Quality
+
+# Every check a release must pass. Each step is the same command a developer runs locally,
+# so CI and a laptop cannot disagree about what "passing" means.
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+
+jobs:
+  php:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The supported range declared in hvacb.php and phpcs.xml.dist (testVersion 7.4-8.3).
+        # Add 8.4 only once the code has actually been tested on it.
+        php: [ '7.4', '8.1', '8.3' ]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+
+      # Runs on every version in the matrix: this is the only real evidence of 7.4
+      # compatibility. A lint pass on 8.3 alone proves nothing about 7.4.
+      - name: Syntax
+        run: composer lint
+
+      # Static analysis only needs to run once; it is version-independent here.
+      - name: Coding standards (baseline gate)
+        if: matrix.php == '8.3'
+        run: |
+          composer stubs
+          composer cs
+
+      - name: Static analysis
+        if: matrix.php == '8.3'
+        run: composer stan
+
+  js:
+    name: JavaScript and assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      # Fails if any .min sibling is older than its source, which is how a stale build
+      # would otherwise reach a browser.
+      - name: Minified assets up to date
+        run: npm run build -- --check

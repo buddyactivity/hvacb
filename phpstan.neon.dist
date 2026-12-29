@@ -1,0 +1,71 @@
+parameters:
+    # Level 1 is where this project sits with a clean report. Raise it one step at a time
+    # and fix what appears; do not add a baseline file to skip past a level.
+    level: 1
+    paths:
+        - hvacb.php
+        - uninstall.php
+        - src
+    excludePaths:
+        analyseAndScan:
+            - vendor (?)
+            - node_modules (?)
+            - assets (?)
+            - tools (?)
+            # These two are thin adapters over FluentCart base classes
+            # (AbstractPaymentGateway, BaseGatewaySettings). PHPStan treats an unresolvable
+            # parent class as non-ignorable, and rightly so: with the parent invisible it can
+            # say nothing useful about either file. Excluding them is honest about that
+            # rather than pretending the report is clean. Both are short (92 lines together)
+            # and must be reviewed by hand against FluentCart's gateway contract.
+            - src/Payments/Gateway/UpiManual.php
+            - src/Payments/Gateway/UpiManualSettings.php
+    bootstrapFiles:
+        # Download once into tools/ (see CODING_STANDARDS.md); not committed, not shipped.
+        - tools/wordpress-stubs.php
+        - tools/constants-stub.php
+    treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: false
+
+    ignoreErrors:
+        # HVACB integrates with FluentCart, Bit CRM, MailerPress/Pro and myCred. Those
+        # plugins are not Composer dependencies and are not present when analysis runs, so
+        # every symbol they own is "not found" here. The plugin guards each one at runtime
+        # with class_exists()/function_exists() and degrades gracefully when it is absent --
+        # that is the documented architecture, not an oversight.
+        #
+        # These are scoped to the known vendor namespaces, so a typo in an HVACB class name
+        # is still reported. If you add an integration, add its namespace here and nothing
+        # broader.
+        - identifier: class.notFound
+          message: '#FluentCart#'
+        - identifier: class.notFound
+          message: '#BitApps#'
+        - identifier: class.notFound
+          message: '#MailerPress#'
+        - identifier: classConstant.notFound
+          message: '#(FluentCart|FluentCartPro|BitApps|MailerPress|MailerPressPro)\\#'
+        - identifier: staticMethod.notFound
+          message: '#(FluentCart|FluentCartPro|BitApps|MailerPress|MailerPressPro)\\#'
+        # These two genuinely do extend FluentCart base classes; PHPStan simply cannot see
+        # FluentCart, so it reports both the missing parent and every member inherited from it.
+        - identifier: class.noParent
+          path: src/Payments/Gateway/UpiManual.php
+        - identifier: property.notFound
+          path: src/Payments/Gateway/UpiManual.php
+        - identifier: method.notFound
+          path: src/Payments/Gateway/UpiManual.php
+        # Consequence of excluding the two gateway adapters above: the class that
+        # instantiates them is no longer resolvable either.
+        - identifier: class.notFound
+          message: '#HVACB\\Payments\\Gateway#'
+
+        # myCred's API is procedural and only present when the plugin is active.
+        - identifier: function.notFound
+          message: '#Function mycred#'
+
+        # WordPress core files are required at runtime from ABSPATH, which analysis cannot
+        # resolve (the stub points ABSPATH at "/"). The calls themselves are correct; this
+        # is the analyser's filesystem view, not the plugin's.
+        - identifier: requireOnce.fileNotFound
+        - identifier: include.fileNotFound
