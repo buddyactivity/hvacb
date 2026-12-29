@@ -1,3 +1,9 @@
+## 3.15.2 — 29 Dec 2026
+
+- Fixed: the build downloaded from a GitHub Actions run was a zip containing a zip, which WordPress rejects with "No valid plugins were found". `actions/upload-artifact` zips whatever it is handed and it was handed the finished `hvacb.zip`; it now receives the staged directory, so GitHub's own zipping produces the installable layout with `hvacb/` at the top level. Release assets were never affected, because GitHub serves them exactly as uploaded.
+- Fixed: `composer cs` could not run on a fresh clone. phpcs's `installed_paths` is persisted by `dealerdirect/phpcodesniffer-composer-installer`, which does it by invoking phpcs during `composer install` -- at which point the update checker's `index.php` is already in Composer's `autoload.files` and exits, so the config file was never written while the installer still reported success. A machine that installed before the update checker was added kept a working config and saw nothing wrong; a clean checkout had every external standard missing. The phpcs and phpcbf wrappers now pass `installed_paths` per run.
+- `cs-gate` reports the command, exit code and both output streams when phpcs produces no report, instead of discarding them and suggesting you run phpcs yourself.
+
 ## 3.15.1 — 29 Dec 2026
 
 - Updates now come from this plugin's own GitHub repository instead of WordPress.org, through `wpboilerplate/wpb-updater-checker-github` (release branch `main`). `hvacb.php` loads `vendor/autoload.php` and registers the checker; the release zip ships a `--no-dev` `vendor/`, so the three runtime packages are present and the tooling is not.
