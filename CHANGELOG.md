@@ -1,3 +1,7 @@
+## 3.15.3 — 29 Dec 2026
+
+- Updates now install the zip attached to each GitHub release rather than GitHub's generated source archive. The archive is built from the repository, where `vendor/` is not committed, so updating through it would have removed the update checker and left a plugin that could no longer see its own updates. No other behaviour changed: this release exists to exercise the update path end to end.
+
 ## 3.15.2 — 29 Dec 2026
 
 - Fixed: the build downloaded from a GitHub Actions run was a zip containing a zip, which WordPress rejects with "No valid plugins were found". `actions/upload-artifact` zips whatever it is handed and it was handed the finished `hvacb.zip`; it now receives the staged directory, so GitHub's own zipping produces the installable layout with `hvacb/` at the top level. Release assets were never affected, because GitHub serves them exactly as uploaded.

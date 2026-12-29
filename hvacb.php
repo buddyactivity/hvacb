@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       HVACB
  * Description:       Bookings, customers, orders, plans and rewards for service businesses.
- * Version:           3.15.2
+ * Version:           3.15.3
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            HVACB
@@ -27,7 +27,7 @@ if ( defined( 'HVACB_VERSION' ) ) {
 	return;
 }
 
-define( 'HVACB_VERSION', '3.15.2' );
+define( 'HVACB_VERSION', '3.15.3' );
 define( 'HVACB_FILE', __FILE__ );
 define( 'HVACB_PATH', plugin_dir_path( __FILE__ ) );
 define( 'HVACB_URL', plugin_dir_url( __FILE__ ) );
@@ -83,6 +83,11 @@ if ( class_exists( 'WPBoilerplate_Updater_Checker_Github' ) ) {
 			'file_path'      => __FILE__,
 			'name_slug'      => 'hvacb',
 			'release_branch' => 'main',
+			// Update from the zip attached to the release, not GitHub's source archive. The
+			// archive is generated from the repository, where vendor/ is not committed, so
+			// updating through it would strip the update checker itself and leave a plugin
+			// that can no longer see its own updates.
+			'release-assets' => true,
 		)
 	);
 }
