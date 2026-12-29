@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       HVACB
  * Description:       Bookings, customers, orders, plans and rewards for service businesses.
- * Version:           3.15.7
+ * Version:           3.15.8
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            HVACB
@@ -27,7 +27,7 @@ if ( defined( 'HVACB_VERSION' ) ) {
 	return;
 }
 
-define( 'HVACB_VERSION', '3.15.7' );
+define( 'HVACB_VERSION', '3.15.8' );
 define( 'HVACB_FILE', __FILE__ );
 define( 'HVACB_PATH', plugin_dir_path( __FILE__ ) );
 define( 'HVACB_URL', plugin_dir_url( __FILE__ ) );

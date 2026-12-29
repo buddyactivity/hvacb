@@ -1,3 +1,7 @@
+## 3.15.8 — 29 Dec 2026
+
+- Maintenance release. Adds `AGENTS.md`, which documents the release process and what breaks if it is skipped (a source archive has no `vendor/`, and only a published release carrying `hvacb.zip` produces an update). No change to plugin behaviour.
+
 ## 3.15.7 — 29 Dec 2026
 
 - An update is now offered only when a GitHub release has been published. plugin-update-checker tries three strategies in order for a `main` release branch — the latest release, then the highest-numbered tag, then the branch itself, which simply reads the `Version:` header off `main`. A tag pushed without a release, or a plain commit that bumps the header, was therefore offered as an update, and it came from the source archive, which carries no `vendor/`. The detection list is now restricted to the release strategy, so no release means no update rather than a fall-through to something never published.
