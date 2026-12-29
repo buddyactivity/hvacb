@@ -26,7 +26,10 @@ $summary  = in_array( '--summary', $argv, true );
 
 $phpcs = getenv( 'PHPCS' );
 if ( ! $phpcs ) {
-	foreach ( array( $root . '/vendor/bin/phpcs', $root . '/vendor/squizlabs/php_codesniffer/bin/phpcs' ) as $c ) {
+	// tools/phpcs-shim.php first: vendor/autoload.php exits unless ABSPATH is defined, and
+	// phpcs loads that autoloader itself, so the bare binary prints nothing at all and the
+	// JSON parse below fails. See tools/phpcs-shim.php.
+	foreach ( array( $root . '/tools/phpcs-shim.php', $root . '/vendor/bin/phpcs', $root . '/vendor/squizlabs/php_codesniffer/bin/phpcs' ) as $c ) {
 		if ( is_file( $c ) ) { $phpcs = $c; break; }
 	}
 }
@@ -43,11 +46,7 @@ if ( $summary && is_file( $baseFile ) ) {
 	exit( 0 );
 }
 
-// -d auto_prepend_file: vendor/autoload.php exits unless ABSPATH is defined (see
-// tools/abspath-shim.php). Without this the child prints nothing and the parse fails.
-$cmd = escapeshellarg( PHP_BINARY )
-	. ' -d ' . escapeshellarg( 'auto_prepend_file=' . $root . '/tools/abspath-shim.php' )
-	. ' ' . escapeshellarg( $phpcs )
+$cmd = escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( $phpcs )
 	. ' --standard=' . escapeshellarg( $root . '/phpcs.xml.dist' )
 	. ' --report=json -q 2>/dev/null';
 $json = shell_exec( 'cd ' . escapeshellarg( $root ) . ' && ' . $cmd );

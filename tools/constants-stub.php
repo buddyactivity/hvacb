@@ -19,7 +19,7 @@ define( 'WEEK_IN_SECONDS', 604800 );
 define( 'MONTH_IN_SECONDS', 2592000 );
 define( 'YEAR_IN_SECONDS', 31536000 );
 define( 'LOGGED_IN_COOKIE', 'wordpress_logged_in_test' );
-defined( 'ABSPATH' ) || define( 'ABSPATH', '/' ); // May already be set by tools/abspath-shim.php.
+defined( 'ABSPATH' ) || define( 'ABSPATH', '/' ); // May already be set by tools/phpstan-shim.php.
 define( 'WP_CONTENT_DIR', '/wp-content' );
 define( 'WP_PLUGIN_DIR', '/wp-content/plugins' );
 define( 'EMPTY_TRASH_DAYS', 30 );
