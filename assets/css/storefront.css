@@ -520,7 +520,7 @@ body.admin-bar .hvx-railbar{top:32px}
   .hvx{display:block;font-size:14.5px;--hvx-gap:26px}
   .hvx-side{display:none}
   .hvx-main{padding:0 16px calc(176px + env(safe-area-inset-bottom));background:radial-gradient(circle at 90% -5%,var(--hvx-accent-soft),transparent 50%),var(--hvx-canvas)}
-  .hvx-home{--hvx-gap:26px}
+  .hvx-home{--hvx-gap:26px;}
 
   /* tab bar: five equal items with an icon tile; the current one is orange */
   .hvx-tabbar{display:flex;justify-content:space-around;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--hvx-tabbar);padding:10px 4px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -16px 34px -16px rgba(8,20,48,.6)}

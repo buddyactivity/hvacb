@@ -30,7 +30,7 @@ module.exports = [
 				Notification: 'readonly', ResizeObserver: 'readonly',
 				WebSocket: 'readonly', Blob: 'readonly', FileReader: 'readonly',
 				matchMedia: 'readonly', getComputedStyle: 'readonly', crypto: 'readonly',
-				TextDecoder: 'readonly', File: 'readonly',
+				TextDecoder: 'readonly', File: 'readonly', DOMParser: 'readonly',
 				wp: 'readonly', jQuery: 'readonly', ajaxurl: 'readonly'
 			}
 		},
