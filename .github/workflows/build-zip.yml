@@ -115,8 +115,26 @@ jobs:
           name: hvacb
           path: releases/hvacb.zip
 
+      # A release has to exist before an asset can be attached to it. Pushing the tag starts
+      # this build immediately, so a release published by hand moments later loses the race
+      # and the upload fails with "release not found" (3.14.0 missed it by about a second).
+      # Wait briefly for one, then publish from the tag's own annotation rather than failing:
+      # the zip is the point of the build and should not be stranded in the artifact.
       - name: Attach the zip to the release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "${GITHUB_REF#refs/tags/}" releases/hvacb.zip --clobber
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          for _ in $(seq 1 12); do
+            gh release view "$TAG" >/dev/null 2>&1 && break
+            echo "Waiting for the $TAG release to be published..."
+            sleep 10
+          done
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            echo "No $TAG release found; creating one from the tag annotation."
+            git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+            gh release create "$TAG" --title "HVACB $TAG" \
+              --notes "$(git tag -l --format='%(contents)' "$TAG")"
+          fi
+          gh release upload "$TAG" releases/hvacb.zip --clobber
