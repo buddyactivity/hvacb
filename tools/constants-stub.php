@@ -32,3 +32,10 @@ define( 'HVACB_URL', 'https://example.test/wp-content/plugins/hvacb/' );
 define( 'HVACB_REST_NAMESPACE', 'hvacb/v1' );
 define( 'HVACB_MIN_PHP', '7.4' );
 define( 'HVACB_DEV_TOOLS', false );
+
+// Optional, set in wp-config.php to pin the back-office brand so the settings screen
+// cannot change it. PlatformBrand guards every read with defined(), but the guard sits
+// in locked() and analysis cannot carry that through to the callers that return it.
+// Declared here so those reads resolve; the runtime behaviour when it is absent is
+// unchanged and still covered by the defined() check.
+define( 'HVACB_PLATFORM_BRAND', 'hvacb' );

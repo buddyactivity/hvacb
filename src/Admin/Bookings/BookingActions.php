@@ -131,6 +131,11 @@ final class BookingActions {
 			case 'photo_view':
 				// Private photo, sent only after the capability, nonce and booking-scope checks above. Ends the request.
 				BookingPhotos::serve( (array) $booking, isset( $_GET['file'] ) ? sanitize_file_name( wp_unslash( $_GET['file'] ) ) : '' );
+				// serve() always ends the request (readfile + exit, or wp_die on a miss). The
+				// assignment is unreachable today and exists so that $result is still defined
+				// if it ever gains an early return: without it the redirect below would read
+				// an undefined variable and report success.
+				$result = true;
 				break;
 			case 'photo_add':
 				$result = BookingPhotos::add(
