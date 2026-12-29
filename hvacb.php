@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       HVACB
  * Description:       Bookings, customers, orders, plans and rewards for service businesses.
- * Version:           3.15.6
+ * Version:           3.15.7
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            HVACB
@@ -27,7 +27,7 @@ if ( defined( 'HVACB_VERSION' ) ) {
 	return;
 }
 
-define( 'HVACB_VERSION', '3.15.6' );
+define( 'HVACB_VERSION', '3.15.7' );
 define( 'HVACB_FILE', __FILE__ );
 define( 'HVACB_PATH', plugin_dir_path( __FILE__ ) );
 define( 'HVACB_URL', plugin_dir_url( __FILE__ ) );
@@ -108,6 +108,27 @@ if ( class_exists( 'WPBoilerplate_Updater_Checker_Github' ) ) {
 			// that can no longer see its own updates.
 			'release-assets' => true,
 		)
+	);
+
+	// Only a published GitHub release may offer an update.
+	//
+	// With release_branch 'main', plugin-update-checker tries three strategies in order
+	// (GitHubApi::getUpdateDetectionStrategies): the latest release, then the highest-numbered
+	// tag, then the branch itself -- and the last one simply reads the Version: header off main.
+	// So a tag pushed without a release, or a plain commit that bumps the header, would be
+	// offered as an update, and it would come from the source archive, which carries no vendor/.
+	// Restricting the list to the release strategy means no release, no update: the check stops
+	// instead of falling through to something that was never published.
+	//
+	// The asset check below stays as well. This decides WHICH reference is considered; that one
+	// decides what may be downloaded, and a release can still carry no usable zip.
+	add_filter(
+		'puc_vcs_update_detection_strategies-hvacb',
+		static function ( $strategies ) {
+			// 'latest_release' is Api::STRATEGY_LATEST_RELEASE. Spelled out because the class
+			// name carries the library's version (v6p0) and this must not follow it.
+			return array_intersect_key( (array) $strategies, array( 'latest_release' => true ) );
+		}
 	);
 
 	// Refuse any update that is not a GitHub release asset.

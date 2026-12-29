@@ -25,7 +25,7 @@ define( 'WP_PLUGIN_DIR', '/wp-content/plugins' );
 define( 'EMPTY_TRASH_DAYS', 30 );
 
 // HVACB bootstrap constants, mirrored from hvacb.php.
-define( 'HVACB_VERSION', '3.15.6' );
+define( 'HVACB_VERSION', '3.15.7' );
 define( 'HVACB_FILE', '/hvacb/hvacb.php' );
 define( 'HVACB_PATH', '/hvacb/' );
 define( 'HVACB_URL', 'https://example.test/wp-content/plugins/hvacb/' );

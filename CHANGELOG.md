@@ -1,3 +1,8 @@
+## 3.15.7 — 29 Dec 2026
+
+- An update is now offered only when a GitHub release has been published. plugin-update-checker tries three strategies in order for a `main` release branch — the latest release, then the highest-numbered tag, then the branch itself, which simply reads the `Version:` header off `main`. A tag pushed without a release, or a plain commit that bumps the header, was therefore offered as an update, and it came from the source archive, which carries no `vendor/`. The detection list is now restricted to the release strategy, so no release means no update rather than a fall-through to something never published.
+- The release-asset check added in 3.15.5 stays. The two guard different things: this one decides which reference is considered at all, that one decides what may be downloaded, and a release can still carry no usable zip.
+
 ## 3.15.6 — 29 Dec 2026
 
 - HVACB now names the plugins it works with when one of them is missing, instead of leaving the owner to guess. Switching FluentCart, myCred, MailerPress and Bit CRM off together was tested on a live site and HVACB did not fail: every integration is guarded, so there was never a fatal error to fix. What there was instead was silence — the Payments screen said only "The store is unavailable", booking submission was blocked with no explanation, and the storefront rendered an empty page, none of which name a plugin or say what to do.
